@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7E003F">
+<title>CAMPAIGN - JAPAN INDO FESTIVAL 2026 | JP Smart SIM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+<noscript><style>.rise{opacity:1!important}.overlay{display:none!important}</style></noscript>
+<style>
+:root{
+  --plum:#6E0037; --plum-800:#8A0045; --magenta:#C80062; --pink:#E5107A;
+  --yellow:#FFD60A; --yellow-d:#D9A400;
+  --ink:#2B0A1B; --muted:#7D5C6D; --line:#EBD3E0; --field:#FFF6FA;
+  --ok:#0A8F5A; --err:#D1103A;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Montserrat',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  color:var(--ink);min-height:100vh;min-height:100dvh;
+  background:var(--plum-800);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(110% 55% at 90% -5%,rgba(255,60,150,.55) 0%,transparent 60%),
+    radial-gradient(90% 50% at -10% 70%,rgba(255,214,10,.12) 0%,transparent 60%),
+    linear-gradient(180deg,#7A003C 0%,#B0005A 50%,#C8006A 100%);
+}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+
+/* ---------- Top bar + progres ---------- */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 10px;
+  background:rgba(110,0,55,.82);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.14);
+}
+.topbar-in{max-width:480px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.brand{flex:none;background:#fff;border-radius:999px;height:34px;padding:0 13px;display:flex;align-items:center}
+.brand img{height:20px;width:auto;display:block}
+.brand .wm{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:13px;color:#2a2a2a}
+.prog{flex:1;min-width:0}
+.prog-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:11px;font-weight:700;color:#fff;margin-bottom:5px}
+.prog-top span:last-child{color:var(--yellow);font-weight:800}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#FFD60A,#FFF08A);transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.bar.full i{background:linear-gradient(90deg,#FFD60A,#FFD60A)}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:480px;margin:0 auto;padding:0 16px calc(28px + env(safe-area-inset-bottom,0px))}
+
+/* ---------- Hero ---------- */
+.hero{padding:26px 2px 20px}
+h1{
+  color:var(--yellow);font-weight:900;
+  font-size:clamp(30px,9.6vw,44px);line-height:1.04;letter-spacing:-.6px;
+  text-wrap:balance;text-shadow:0 3px 0 rgba(80,0,40,.35);
+}
+.swoosh{display:block;width:80%;height:18px;margin:10px 0 14px;overflow:visible}
+.swoosh path{fill:none;stroke:var(--yellow);stroke-width:5;stroke-linecap:round;stroke-dasharray:460;stroke-dashoffset:460}
+body.go .swoosh path{animation:draw 1.1s .45s cubic-bezier(.5,.1,.2,1) forwards}
+.sub{color:#fff;font-weight:500;font-size:14.5px;line-height:1.6;max-width:46ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;font-weight:700;font-size:12px;padding:6px 12px 6px 7px;border-radius:999px}
+.chip::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A0045' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+
+/* ---------- Kartu form ---------- */
+.card{background:#fff;border-radius:28px;padding:18px 18px 22px;box-shadow:0 22px 44px -14px rgba(50,0,25,.6)}
+.save-note{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:600;color:var(--muted);padding:2px 2px 14px;border-bottom:1px dashed var(--line)}
+.dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--ok)}
+.dot.pulse{animation:dotp .8s ease}
+.save-note.off .dot{background:#C9A9BA}
+.sec-title{display:flex;align-items:center;gap:10px;margin:22px 0 2px;font-weight:800;font-size:14px;color:var(--magenta)}
+.sec-title::after{content:"";flex:1;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--yellow),rgba(255,214,10,0))}
+.sec-title:first-of-type{margin-top:16px}
+
+.field{margin-top:15px;scroll-margin-top:96px}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:7px;line-height:1.35}
+.req{color:var(--err);margin-left:2px;font-weight:800}
+.opt{font-weight:500;color:var(--muted);font-size:12px}
+.control{position:relative;display:flex;align-items:center}
+input,textarea{
+  font:inherit;font-size:16px;font-weight:500;width:100%;color:var(--ink);
+  background:var(--field);border:2px solid var(--line);border-radius:14px;
+  padding:13px 44px 13px 14px;outline:none;-webkit-appearance:none;appearance:none;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+input::placeholder,textarea::placeholder{color:#B598A8;font-weight:400}
+textarea{resize:none;line-height:1.45;min-height:92px;display:block}
+input[type=date]{min-height:50px;padding-right:12px}
+input:focus,textarea:focus{border-color:var(--magenta);background:#fff;box-shadow:0 0 0 4px rgba(200,0,98,.14)}
+.field.is-valid input,.field.is-valid textarea{border-color:#BEE6D2}
+.field.is-invalid input,.field.is-invalid textarea,.field.is-invalid .cc{border-color:var(--err);background:#FFF5F7}
+.tick{position:absolute;right:12px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--ok);transform:scale(0);transition:transform .32s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+.tick::after{content:"";position:absolute;left:7.5px;top:4px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.field.is-valid .tick{transform:scale(1)}
+.field.nt .tick{display:none}
+.field.ta .tick{top:18px;margin-top:0}
+.msg{font-size:12px;font-weight:600;color:var(--err);line-height:1.4;max-height:0;opacity:0;overflow:hidden;transition:max-height .25s,opacity .25s,margin .25s}
+.field.is-invalid .msg{max-height:60px;opacity:1;margin-top:6px}
+.hint{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.45}
+.date-read{font-size:12px;font-weight:700;color:var(--magenta);margin-top:6px;min-height:0}
+.date-read:empty{display:none}
+.shake{animation:shake .42s ease}
+
+.prefix{position:absolute;left:14px;font-weight:700;color:var(--magenta);pointer-events:none}
+.has-prefix input{padding-left:32px}
+
+/* Nomor WA */
+.phone{display:grid;grid-template-columns:auto 1fr;gap:8px}
+.cc{position:relative;display:flex;align-items:center;gap:6px;min-width:108px;padding:0 12px;background:var(--field);border:2px solid var(--line);border-radius:14px;font-weight:700;font-size:15px;transition:border-color .2s,box-shadow .2s}
+.cc:focus-within{border-color:var(--magenta);box-shadow:0 0 0 4px rgba(200,0,98,.14);background:#fff}
+.cc select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+.cc .flag{font-size:20px;line-height:1}
+.cc svg{margin-left:auto;flex:none}
+
+/* Combobox LPK */
+.combo-btn{position:absolute;right:5px;width:38px;height:38px;border:0;background:transparent;border-radius:50%;display:grid;place-items:center}
+.combo-btn svg{transition:transform .25s}
+.combo-btn.up svg{transform:rotate(180deg)}
+.combo-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease,margin .28s ease}
+.combo-panel.open{grid-template-rows:1fr;margin-top:8px}
+.combo-in{min-height:0;overflow:hidden;border-radius:14px;background:#fff}
+.combo-panel.open .combo-in{box-shadow:0 0 0 2px var(--line)}
+.combo-count{padding:9px 14px;font-size:11.5px;font-weight:600;color:var(--muted);background:var(--field)}
+#lpkList{list-style:none;max-height:232px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#lpkList li{display:flex;flex-direction:column;gap:1px;padding:10px 14px;border-top:1px solid #F6E6EE;cursor:pointer;font-size:14px;font-weight:600;line-height:1.3}
+#lpkList li small{font-size:11.5px;font-weight:500;color:var(--muted)}
+#lpkList li.act,#lpkList li:hover{background:#FFE8F2}
+#lpkList li.free{background:#FFF9D6;font-weight:700}
+#lpkList mark{background:var(--yellow);color:var(--ink);border-radius:3px;padding:0 1px}
+
+/* Tombol kirim */
+.submit{
+  position:relative;overflow:hidden;width:100%;margin-top:26px;border:0;border-radius:999px;
+  padding:18px 20px;background:var(--yellow);color:var(--plum-800);
+  font-style:italic;font-weight:900;font-size:17px;letter-spacing:.2px;
+  box-shadow:0 6px 0 var(--yellow-d),0 16px 26px -10px rgba(120,60,0,.55);
+  transition:transform .12s,box-shadow .12s,filter .2s;
+}
+.submit:active{transform:translateY(4px);box-shadow:0 2px 0 var(--yellow-d),0 8px 16px -8px rgba(120,60,0,.5)}
+.submit::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.7) 50%,transparent 65%);transform:translateX(-130%);pointer-events:none}
+.card.ready .submit::after{animation:shine 2.8s 1s infinite}
+.card:not(.ready) .submit{filter:saturate(.8)}
+.after-note{margin-top:12px;text-align:center;font-size:12px;color:var(--muted);line-height:1.5}
+.reset{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);font-size:12px;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:6px}
+
+/* Strip event (mengacu gambar referensi) */
+.event{margin-top:18px;background:#fff;border-radius:20px;padding:16px;display:grid;gap:12px;box-shadow:0 14px 30px -14px rgba(50,0,25,.55)}
+.event p{font-size:12.5px;line-height:1.45;color:var(--plum-800);font-weight:700}
+.event strong{display:block;font-size:15px;font-weight:900;color:var(--magenta);line-height:1.2;margin:2px 0}
+.event .when{display:flex;align-items:flex-start;gap:10px;padding-top:12px;border-top:1px dashed var(--line);color:var(--ink);font-weight:700;font-size:13px;line-height:1.4}
+.event .when svg{flex:none;margin-top:1px}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+
+/* ---------- Overlay loading ---------- */
+.overlay{
+  position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;
+  background:radial-gradient(90% 50% at 50% 0%,rgba(255,60,150,.5),transparent 70%),linear-gradient(180deg,#7A003C,#B0005A 60%,#C8006A);
+  opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;
+}
+.overlay.on{opacity:1;visibility:visible}
+.ov-box{width:100%;max-width:320px;text-align:center;color:#fff}
+.ring{position:relative;width:184px;height:184px;margin:0 auto 14px}
+.ring>svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring .trk{stroke:rgba(255,255,255,.2)}
+.ring .val{stroke:var(--yellow);stroke-linecap:round}
+.orbit{position:absolute;inset:0;animation:spin 1.7s linear infinite}
+.orbit::after{content:"";position:absolute;left:50%;top:-1px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#fff;box-shadow:0 0 14px 3px rgba(255,214,10,.9)}
+.core{position:absolute;inset:0;display:grid;place-items:center}
+.sim{width:70px;height:70px;filter:drop-shadow(0 6px 10px rgba(60,0,30,.35));animation:floaty 2.2s ease-in-out infinite}
+.sim .chipg{transform-origin:32px 35px;animation:chipbeat 1.2s ease-in-out infinite}
+.overlay.ok .sim .chipg{animation:none}
+.overlay.ok .orbit{display:none}
+.pct{font-weight:900;font-size:58px;line-height:1;color:var(--yellow);letter-spacing:-1px;text-shadow:0 3px 0 rgba(80,0,40,.35)}
+.pct small{font-size:26px;margin-left:2px}
+.overlay.ok .pct{animation:pop .5s cubic-bezier(.34,1.56,.64,1)}
+.ov-box h2{margin-top:10px;font-size:18px;font-weight:800}
+#ovStage{margin-top:6px;font-size:14px;font-weight:500;color:rgba(255,255,255,.92);min-height:21px}
+.ov-note{margin-top:16px;font-size:12px;color:rgba(255,255,255,.75)}
+
+/* ---------- Sheet error + toast ---------- */
+.sheet{position:fixed;inset:0;z-index:110;display:grid;align-items:end;background:rgba(40,0,22,.55);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.sheet.on{opacity:1;visibility:visible}
+.sheet-in{width:100%;max-width:480px;margin:0 auto;background:#fff;border-radius:26px 26px 0 0;padding:24px 20px calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .38s cubic-bezier(.2,.9,.25,1)}
+.sheet.on .sheet-in{transform:none}
+.sheet h3{font-size:18px;font-weight:800;color:var(--err)}
+.sheet p{margin-top:8px;font-size:14px;line-height:1.55;color:var(--ink)}
+.sheet .keep{margin-top:10px;font-size:12.5px;color:var(--muted)}
+.btn-row{display:grid;gap:10px;margin-top:18px}
+.btn{border:0;border-radius:999px;padding:15px;font-weight:800;font-size:15px}
+.btn.primary{background:var(--yellow);color:var(--plum-800);box-shadow:0 4px 0 var(--yellow-d)}
+.btn.ghost{background:#FBEFF5;color:var(--plum-800)}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:120;max-width:calc(100% - 32px);transform:translate(-50%,24px);opacity:0;background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:12px 18px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.35);transition:transform .3s,opacity .3s;pointer-events:none;text-align:center}
+.toast.on{transform:translate(-50%,0);opacity:1}
+
+/* ---------- Animasi ---------- */
+.rise{opacity:0}
+body.go .rise{animation:rise .65s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i,0)*90ms + 80ms)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@keyframes shine{0%{transform:translateX(-130%)}45%,100%{transform:translateX(130%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes chipbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+@keyframes pop{0%{transform:scale(.8)}100%{transform:scale(1)}}
+@keyframes dotp{0%{box-shadow:0 0 0 0 rgba(10,143,90,.6)}100%{box-shadow:0 0 0 10px rgba(10,143,90,0)}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rise{opacity:1}
+  .swoosh path{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+<!-- Loading awal (juga dipakai saat kirim data) -->
+<div class="overlay on" id="ov" role="status" aria-live="polite">
+  <div class="ov-box">
+    <div class="ring">
+      <svg viewBox="0 0 184 184" aria-hidden="true">
+        <circle class="trk" cx="92" cy="92" r="80" fill="none" stroke-width="10"/>
+        <circle class="val" id="ovArc" cx="92" cy="92" r="80" fill="none" stroke-width="10"/>
+      </svg>
+      <div class="orbit" aria-hidden="true"></div>
+      <div class="core">
+        <svg class="sim" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M18 5h21l13 13v35a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6V11a6 6 0 0 1 6-6z" fill="#fff"/>
+          <g class="chipg">
+            <rect x="21" y="26" width="22" height="19" rx="4" fill="#FFD60A"/>
+            <path d="M21 35.5h22M32 26v19" stroke="#B88700" stroke-width="1.6"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="pct"><span id="ovPct">0</span><small>%</small></div>
+    <h2 id="ovTitle">Menyiapkan formulir</h2>
+    <p id="ovStage">Memuat tampilan…</p>
+    <p class="ov-note" id="ovNote"></p>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand" id="brand">
+      <img id="logo" src="https://marketingexata.github.io/simcardgratis/logojps2.png" alt="JP Smart SIM" height="20">
+    </div>
+    <div class="prog" aria-live="polite">
+      <div class="prog-top"><span>Data wajib terisi</span><span id="progTxt">0 / 9</span></div>
+      <div class="bar" id="bar"><i id="barFill"></i></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 class="rise" style="--i:0">CAMPAIGN - JAPAN INDO FESTIVAL 2026</h1>
+    <svg class="swoosh rise" style="--i:1" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12 C 70 2, 180 2, 296 9"/></svg>
+    <p class="sub rise" style="--i:2">Silahkan isi data ini untuk kelengkapan data dan Aktifasi Sim Card dari PROMO Campaign JP Smart SIM Free Kuota 50 GB/bulan selama 2 bulan.</p>
+    <div class="chips rise" style="--i:3">
+      <span class="chip">50 GB / bulan</span>
+      <span class="chip">2 bulan</span>
+      <span class="chip">100% gratis</span>
+    </div>
+  </section>
+
+  <form class="card rise" id="form" style="--i:4" novalidate autocomplete="on">
+    <div class="save-note" id="saveNote"><span class="dot" id="dot"></span><span id="saveTxt">Isianmu tersimpan otomatis di HP ini. Aman kalau keluar dulu.</span></div>
+
+    <h2 class="sec-title">Data diri</h2>
+
+    <div class="field" data-field="nama">
+      <label for="nama">Nama Lengkap (sesuai KTP / Paspor)<span class="req">*</span></label>
+      <div class="control">
+        <input id="nama" name="nama" type="text" autocomplete="name" autocapitalize="words" placeholder="Contoh: Siti Rahayu">
+        <span class="tick"></span>
+      </div>
+      <p class="msg" aria-live="polite"></p>
+    </div>
+
+    <div class="field" data-field="email">
+      <label for="email">Email Aktif<span class="req">*</span></label>
+      <div class="control">
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="nama@gmail.com">
+        <span class="tick"></span>
+      </div>
+      <p class="msg" aria-live="polite"></p>
+    </div>
+
+    <div class="field" data-field="wa">
+      <label for="wa">Nomor WhatsApp Aktif<span class="req">*</span></label>
+      <div class="phone">
+        <div class="cc" id="ccBox">
+          <span class="flag" id="ccFlag">🇮🇩</span><span id="ccDial">+62</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C80062" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>
+          <select id="cc" aria-label="Kode negara"></select>
+        </div>
+        <div class="control">
+          <input id="wa" name="wa" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="812 3456 7890">
+          <span class="tick"></span>
+        </div>
+      </div>
+      <p class="hint" id="waHint">Tulis tanpa angka 0 di depan.</p>
+      <p class="msg" aria-live="polite"></p>
+    </div>
+
+    <div class="field nt" data-field="lpk">
+      <label for="lpk">Dari LPK Mana? <span class="opt">(tidak wajib)</span></label>
+      <div class="control">
+        <input id="lpk" name="lpk" type="text" role="combobox" aria-expanded="false" aria-controls="lpkList" aria-autocomplete="list" autocomplete="off" autocapitalize="characters" placeholder="Ketik nama LPK atau pilih dari daftar">
+        <button type="button" class="combo-btn" id="lpkToggle" aria-label="Buka daftar LPK">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C80062" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>
+        </button>
+      </div>
+      <div class="combo-panel" id="lpkPanel">
+        <div class="combo-in">
+          <div class="combo-count" id="lpkCount"></div>
+          <ul id="lpkList" role="listbox" aria-label="Daftar LPK"></ul>
+        </div>
+      </div>
+      <p class="hint">Nama LPK tidak ada di daftar? Tulis saja manual.</p>
+    </div>
+
+    <div class="field nt" data-field="pulang">
+      <label for="pulang">Rencana Pulang ke Indonesia<span class="req">*</span></label>
+      <div class="control"><input id="pulang" name="pulang" type="date"></div>
+      <p class="date-read" id="pulangRead"></p>
+      <p class="msg" aria-live="polite"></p>
+    </div>
+
+    <h2 class="sec-title">Media sosial</h2>
+
+    <div class="field" data-field="ig">
+      <label for="ig">Instagram<span class="req">*</span></label>
+      <div class="control has-prefix">
+        <span class="prefix">@</span>
+        <input id="ig" name="ig" type="text" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="username">
+        <span class="tick"></span>
+      </div>
+      <p class="msg" aria-live="polite"></p>
+    </div>
+
+    <div class="field" data-field="tiktok">
+      <label for="tiktok">TikTok<span class="req">*</span></label>
+      <div class="control has-prefix">
+        <span class="prefix">@</span>
+        <input id="tiktok" name="tiktok" type="text" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="username">
+        <span class="tick"></span>
+      </div>
+      <p class="msg" aria-live="polite"></p>
+    </div>
+
+    <div class="field" data-field="fb">
+      <label for="fb">Facebook <span class="opt">(jika ada)</span></label>
+      <div class="control">
+        <input id="fb" name="fb" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Nama akun atau link profil">
+        <span class="tick"></span>
+      </div>
+      <p class="msg" aria-live="polite"></p>
+    </div>
+
+    <h2 class="sec-title">Di Jepang dan kartu SIM</h2>
+
+    <div class="field ta" data-field="alamat">
+      <label for="alamat">Alamat Tempat Tinggal di Jepang + Kode Pos<span class="req">*</span></label>
+      <div class="control">
+        <textarea id="alamat" name="alamat" rows="3" autocomplete="street-address" placeholder="Contoh: 3-1-2 Ariake, Koto-ku, Tokyo 135-0063"></textarea>
+        <span class="tick"></span>
+      </div>
+      <p class="hint">Sertakan kode pos 7 angka, contoh 135-0063.</p>
+      <p class="msg" aria-live="polite"></p>
+    </div>
+
+    <div class="field nt" data-field="aktivasi">
+      <label for="aktivasi">Mau Aktivasi Kartu Simcard di tanggal<span class="req">*</span></label>
+      <div class="control"><input id="aktivasi" name="aktivasi" type="date"></div>
+      <p class="date-read" id="aktivasiRead"></p>
+      <p class="msg" aria-live="polite"></p>
+    </div>
+
+    <div class="field" data-field="hp">
+      <label for="hp">Merk &amp; Tipe HP saat ini<span class="req">*</span></label>
+      <div class="control">
+        <input id="hp" name="hp" type="text" autocomplete="off" placeholder="Contoh: iPhone 13 / Samsung Galaxy A54">
+        <span class="tick"></span>
+      </div>
+      <p class="msg" aria-live="polite"></p>
+    </div>
+
+    <input class="hp" type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <button type="submit" class="submit" id="submitBtn">Kirim data &amp; aktifkan SIM</button>
+    <p class="after-note">Setelah data tercatat, kamu langsung diarahkan ke halaman aktivasi.</p>
+    <button type="button" class="reset" id="resetBtn">Kosongkan formulir</button>
+  </form>
+
+  <section class="event rise" style="--i:5">
+    <p>Ambil SIM card GRATIS kamu di booth JP Smart pada event
+      <strong>INDONESIA-JAPAN FRIENDSHIP FESTIVAL 2026</strong>
+    </p>
+    <div class="when">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C80062" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
+      <span>12-13 Desember 2026<br>Shiokaze Park, Odaiba, Tokyo</span>
+    </div>
+  </section>
+</main>
+
+<!-- Pesan gagal kirim -->
+<div class="sheet" id="sheet" role="alertdialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-in">
+    <h3 id="sheetTitle">Data belum terkirim</h3>
+    <p id="sheetMsg"></p>
+    <p class="keep">Tenang, semua isianmu masih tersimpan.</p>
+    <div class="btn-row">
+      <button type="button" class="btn primary" id="retryBtn">Coba kirim lagi</button>
+      <button type="button" class="btn ghost" id="closeSheet">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+'use strict';
+
+/* ======================================================
+   PENGATURAN — ganti URL Apps Script setelah deploy
+   ====================================================== */
+const CONFIG = {
+  APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxEAk9CAHz2XNfJJ1_i5BTY7fDDH_4rYJ2tXeoceIdT7EqYYQ9X7YvEsAaD7QP-HLHPfA/exec',
+  REDIRECT_URL: 'https://user.jpmob.jp/users/start?i=XMWqpPXAk9WDS1pYj3pB8cEy&ss=1',
+  STORAGE_KEY: 'jif2026_sim_form_v1',
+  TIMEOUT_MS: 30000
+};
+
+/* Data LPK dari Excel (Direktori_LPK_dan_SO_Indonesia_Jepang) : [nama, provinsi] */
+const LPK = [["AIRA NARSA JAPANESIA","Banten"],["al gunnah","Jawa Timur"],["Asayaka Maju Mulia","Jawa Tengah"],["ASIA BUDAYA CENTER","Banten"],["Ayumu Gakkou","Jawa Tengah"],["Balai Kerja Mataram","Nusa Tenggara Barat"],["Balai Pelatihan Vokasi dan Produktivitas Banda Aceh","Aceh"],["BAZNAS RI","DKI Jakarta"],["BERSAMA KIAN SUKSES","Jawa Tengah"],["Bina Antarbudaya (AFS Indonesia)","DKI Jakarta"],["Bina Insani MTC Magelang","Jawa Tengah"],["Bina Insani MTC Yogyakarta","DI Yogyakarta"],["BINAWAN (lokasi Cianjur)","Jawa Barat"],["BINAWAN INTI UTAMA","DKI Jakarta"],["BLK KOTA SUKABUMI","Jawa Barat"],["BLKLN NUR FAUZAN SEJAHTERA","Jawa Barat"],["BLP3 - SDM YOKATTA","DKI Jakarta"],["BPVP Banda Aceh","Aceh"],["BPVP Padang","Sumatera Barat"],["BPVP Samarinda","Kalimantan Timur"],["BPVP Surakarta","Jawa Tengah"],["BUDI AGUNG BINATARA","DKI Jakarta"],["CAHAYA MANDIRI INDONESIA","Jawa Tengah"],["CANGGIH BRASTEL INDONESIA","Jawa Barat"],["CHUOO MANDIRI","Lampung"],["CV Media Global Indonesia","DI Yogyakarta"],["DAIMA AKADEMI NUSANTARA","Jawa Timur"],["Dejavato Foundation","Jawa Tengah"],["DEWA AKSARA NUSANTARA","Jawa Barat"],["Dinas Kelautan dan Perikanan Provinsi Jawa Barat","Jawa Barat"],["Dinas Ketenagakerjaan dan Transmigrasi Kabupaten Bengkulu Tengah","Bengkulu"],["Dinas Tenaga Kerja dan Transmigrasi Provinsi Riau","Riau"],["Dinas Tenaga Kerja Kota Pangkal Pinang","Kepulauan Bangka Belitung"],["Disnaker Kabupaten Buleleng","Bali"],["Disnakertrans DIY","DI Yogyakarta"],["Disnakertrans Provinsi Nusa Tenggara Barat","Nusa Tenggara Barat"],["Duta Persada","DI Yogyakarta"],["EKA MANAGEMENT CIPTA SEJAHTERA","Jawa Timur"],["EL RAHMA BENGKULU","Bengkulu"],["ENTER","Kalimantan Tengah"],["EXCELLENT AUTHENTIC SCHOOL (EXOTIC)","Jawa Tengah"],["Gafu Dream Partners","Jawa Tengah"],["Gakusho Training Center","Lampung"],["GENERASI PUTRA BANGSA","Jawa Barat"],["GLOBAL HARSU MANDIRI","Jawa Barat"],["GLOBAL PLAN MANAGEMENT","Jawa Barat"],["Graha Wisata","Jawa Tengah"],["GREAT Indonesia","Jawa Tengah"],["HAGUKUMI GAKUIN PADANG","Sumatera Barat"],["HAJIMARU LEARNING STUDIO","Kalimantan Barat"],["HANAMAN NIHON","Jawa Barat"],["HARAJUKU","Jawa Barat"],["HARVEST KOREAN COURSE","Jawa Tengah"],["Hayashi Partindo Makmur","Jawa Barat"],["HIJAU ANYAR INDONESIA","Jawa Barat"],["HIKARI INTERNASIONAL INDONESIA","Jawa Barat"],["Hinode Mandiri","Jawa Tengah"],["Hiroki Kenshu","Gorontalo"],["HIROTRUST TRAINING CENTRE","Sumatera Utara"],["HOMARE ACADEMY","Jawa Tengah"],["IBTI TRAINING CENTER","Sumatera Barat"],["IINE INTERNATIONAL","Jawa Tengah"],["Inovasi Delapan Nusantara","Jawa Barat"],["Institut Seni Indonesia Bali","Bali"],["Institut Teknologi Sepuluh Nopember","Jawa Timur"],["ITCO Japan","Jawa Tengah"],["JACKO EDUCATION INTERNATIONAL - CILACAP","Jawa Tengah"],["Jaya optima tunas orientasi","Jawa Barat"],["JINSEI MICHI INDONESIA","Jawa Tengah"],["JINZAI SERVIS INDONESIA","Banten"],["JISCO INTERNATIONAL SCHOOL","Nusa Tenggara Barat"],["KAMPUH TEKNIK MADANI","Jawa Timur"],["KAMPUH WELDING INDONESIA","Jawa Timur"],["KASHIWADO HASANATI WIJAYA","Jawa Barat"],["Kedutaan Besar Jepang di Indonesia","DKI Jakarta"],["Keiga Anindha Indonesia","DI Yogyakarta"],["Kementerian Ketenagakerjaan RI (Ministry of Manpower Republic of Indonesia)","DKI Jakarta"],["Kementerian Pelindungan Pekerja Migran Indonesia (KP2MI)","DKI Jakarta"],["Kementerian Pemuda dan Olahraga (Kemenpora)","DKI Jakarta"],["Kemnaker RI – IM Japan (kantor Indonesia)","Jawa Barat"],["KHASHA JAPANESE LANGUAGE CENTER","Lampung"],["Kimssaem Language Center","Jawa Timur"],["Kizuna mitra indonesia","Jawa Tengah"],["KOBA MIRAI JAPAN","Jawa Barat"],["KYOUDAI JAPANESE CORNER","Jawa Barat"],["Lembaga Pelatihan Kerja (LPK) ZIONA","Sumatera Utara"],["Libra Education Institute","Bengkulu"],["LINTAS NEGERI","Bali"],["LOMBOK GLOBAL EDUCATION","Nusa Tenggara Barat"],["LP3I Business College Banda Aceh","Aceh"],["LPK ABDI DARMA UTAMA","Jawa Tengah"],["LPK ADIPATI BHUMI BHAKTI","Jawa Barat"],["LPK AGRO INTERNATIONAL TOURISM INSTITUT","Jawa Barat"],["LPK AIBOU INDONESIA","DI Yogyakarta"],["LPK AICHI TRAINING CENTER","Jawa Barat"],["LPK Aifa Sumbar","Sumatera Barat"],["LPK AIKO INDONESIA","Banten"],["LPK AISHIN INDONESIA","DKI Jakarta"],["LPK AITEN","Jawa Barat"],["LPK AKARA WIRA YUTAKA","DKI Jakarta"],["LPK AKARI EKA PRATAMA","Jawa Tengah"],["LPK AKARI HARAPAN SRAGEN","Jawa Tengah"],["LPK Akari Jawa Indonesia","Jawa Tengah"],["LPK Akemi","Jawa Tengah"],["LPK AKIRA NIHONGO ACADEMY","Banten"],["LPK AKSA ARUNIKA ABIPRAYA","Jawa Barat"],["LPK AKSELA","Bali"],["LPK AKTIF MUDA KOOPERATIF","Nusa Tenggara Barat"],["LPK AL FADANI","Sumatera Barat"],["LPK ALVY","Jawa Tengah"],["LPK ALZA AFAN BERKAH","Jawa Timur"],["LPK AMANAT NEGERI SAKURA","Jawa Barat"],["LPK ANDALAN NUSANTARA","Jawa Barat"],["LPK Aneka Talenta Nusantara","Sumatera Utara"],["LPK ANGGREK INTERNATIONAL LANGUAGE COURSE","Jawa Tengah"],["LPK ANTAR NUSA AVIASI","Jawa Barat"],["Lpk Aoisora Sinar Indonesia","Jawa Tengah"],["LPK Apollonia International","Bali"],["LPK AQNESIA GLOBAL SOLO","Jawa Tengah"],["LPK ARASHI JIC BINTANG PRATAMA","Jawa Barat"],["LPK ARCADIA","Jawa Tengah"],["LPK ARIGATOU INDONESIA","Jawa Barat"],["LPK Arni Family Pegandon","Jawa Tengah"],["LPK ARUMI EDUKASI INDONESIA","Jawa Tengah"],["LPK ASA COURSE INDONESIA","Jawa Tengah"],["LPK ASA HIKARI MULYA","Jawa Timur"],["LPK Asa Merdeka","Sumatera Barat"],["LPK Asahi Nihongo Gakkou","Jawa Timur"],["LPK ASIA KYOEI CENTER","Jawa Timur"],["LPK Asia Pasifik Ekonomi Kooperasi","Banten"],["LPK Asia Training Center Padang","Sumatera Barat"],["Lpk asia your Pratama","Banten"],["LPK ASKA BALI","Bali"],["LPK ASTA KARYA","Jawa Barat"],["LPK ASUKA INDONESIA SUBANG","Jawa Barat"],["LPK ATSUMI JAYA INDONESIA","Jawa Timur"],["LPK AUDI PRATAMA MANDIRI INDONESIA","Jawa Barat"],["LPK Ayabe","Lampung"],["LPK AYAKA JOSSEI CENTER","Jawa Tengah"],["LPK AYUMI GLOBAL ACADEMY","Jawa Tengah"],["LPK Azzahra","Jawa Timur"],["LPK Bahana Inspirasi Muda","Jawa Barat"],["LPK BAHTERA MITRA UNGGULAN","Jawa Tengah"],["LPK Bakti Kencana Jaya Mulya","Jawa Barat"],["LPK Bali Bina Mandiri","Bali"],["LPK BALI GLOBAL ACADEMY","Bali"],["LPK BALI SORA RAHAYU (BSR)","Bali"],["LPK BAMBU JAYA INDONESIA JEPANG","Banten"],["LPK BANGKIT INDONESIA","DKI Jakarta"],["LPK BERHASIL LANGGENG KENCANA","Jawa Timur"],["LPK BHASKORO TRAINING EDUCATION CENTRE","Jawa Tengah"],["LPK BHUMI IKA NUSWANTARA","Jawa Tengah"],["LPK Bikra Indonesia","Jawa Barat"],["LPK BIMA YOSHINDO HUTAMA SEMARANG","Jawa Tengah"],["LPK BINA NUSANTARA SEJAHTERA","Jawa Timur"],["LPK Binawan","Jawa Barat"],["LPK Bintang Cemerlang Bali","Bali"],["LPK BINTANG DARMA INTAMA","Jawa Tengah"],["LPK BINTANG HIGASHI JAVA","Jawa Timur"],["LPK Bintang Manado","Sulawesi Utara"],["LPK BINTANG PERMATA NUSA","Jawa Barat"],["LPK BISTRA KENSHU SENTA","Bali"],["LPK BORNEO RAYA KHATULISTIWA","Kalimantan Barat"],["LPK BREXA Raya Indonesia","Jawa Barat"],["LPK BROTHER TRAINING CENTER","Jawa Barat"],["LPK Buana Gogakuin","Jawa Barat"],["LPK Bulan Palapa","Bali"],["LPK BUNDA SEJATI","Nusa Tenggara Barat"],["LPK BUSAN NGAWI","Jawa Timur"],["LPK CAHAYA DUTA BALI","Bali"],["LPK Cahaya Matahari Manado","Sulawesi Utara"],["LPK CAHAYA TANU SUDRAJAT","Jawa Barat"],["LPK Cakrawala Indonesia Sejahtera","DKI Jakarta"],["LPK CANDRA PUTRA LESTARI","Jawa Barat"],["LPK CAP","DKI Jakarta"],["LPK Chakra Dian Utama","Jawa Barat"],["LPK CHIKARA INDONESIA TANGGUH","DI Yogyakarta"],["LPK CIKARANG ACADEMY INDONESIA","Jawa Barat"],["LPK Cipta Karya Intelektual","DKI Jakarta"],["LPK CIREMAI FUJI INDONESIA","Jawa Barat"],["LPK CITRA INDOTECH JAYA","Jawa Tengah"],["LPK COOP INDONESIA","Jawa Barat"],["LPK Credible College","Kepulauan Riau"],["LPK D'SAKURA CENDEKIA","Sumatera Selatan"],["LPK DANAYASA ATMA DIPA","Jawa Barat"],["LPK Darinol Inovasi Indonesia (Go Global)","Jawa Barat"],["LPK DARMA","Bali"],["LPK Delta Abadi International","Banten"],["LPK DELTA INDONESIA","Jawa Barat"],["LPK DHARMAKERTA RAHARJA","Jawa Barat"],["LPK Dhimia Indramayu","Jawa Barat"],["LPK Difi Utama","Bali"],["LPK DIPTA WIDYA SARASWATI","Bali"],["LPK DORYOUKU ( SO )","Nusa Tenggara Barat"],["LPK Dragon Aichi Indonesia","Sulawesi Selatan"],["LPK DUA SOBAT","Jawa Barat"],["LPK Duta Mandiri Indonesia","Jawa Timur"],["LPK DUTA SAHAYA","Bali"],["LPK EDA KAZOKU","Jawa Barat"],["LPK EDUCATION JAPAN CENTER INDONESIA","Jawa Barat"],["LPK EIJI GLOBAL INDONESIA","Jawa Barat"],["LPK EIKOU KAKEHASHI INDONESIA","Jawa Barat"],["LPK ELEMEN INTERNASIONAL PELANGI","Bali"],["LPK ELPAR GAKKOU INDONESIA","Jawa Barat"],["LPK Entrust Lestari Indonesia","DKI Jakarta"],["LPK ERAI INDONESIA","Jawa Barat"],["LPK ERCELIA FUJIKO BERDIKARI","Jawa Tengah"],["LPK ERU PUTRA INDONESIA","Sumatera Utara"],["LPK Fajar Internasional","Jawa Timur"],["LPK FLORA TALENT INDONESIA","DKI Jakarta"],["LPK FUJI ACADEMY BALI","Bali"],["LPK FUJI BIJAK PRESTASI","Jawa Barat"],["LPK FUJI SUKSES MANDIRI NUSANTARA","Jawa Barat"],["LPK FUJI VIDYA LOKA","Bali"],["LPK Fujindo Servis Indonesia","DKI Jakarta"],["LPK FUJISAN INDONESIA","DKI Jakarta"],["LPK Fujiwara JLC","Jawa Barat"],["LPK FUJIYAMA CENTER","Lampung"],["LPK FUJIYAMA GLOBAL INDONESIA","Jawa Tengah"],["LPK FUKUTOMI JAPANESE SCHOOL","Jawa Timur"],["LPK Fullkinds Bali","Bali"],["LPK FURINKAZAN","DI Yogyakarta"],["LPK FURUSATO INDONESIA","Jawa Timur"],["LPK GADING TRAINING CENTRE","Jawa Barat"],["LPK GAKKOU CITRA PERSADA","DKI Jakarta"],["LPK Gakushudo","DKI Jakarta"],["LPK GANBATTE","Sumatera Utara"],["LPK GANESHA KARYA ABADI","Bali"],["LPK GANGNAM MAGETAN","Jawa Timur"],["LPK GEMILANG PANDU ARTHA","Lampung"],["LPK Generasi Penerus Bangsa","Jawa Barat"],["LPK Genesis Talent Academy","DI Yogyakarta"],["LPK GENKI KENSHU SENTA","Jawa Tengah"],["LPK GENTALA HOSPITALITY SCHOOL","Jambi"],["LPK GLOBAL ALPHA","Jawa Tengah"],["LPK Global Asia Shakaindo","Jawa Barat"],["LPK GLOBAL HARSU MANDIRI CAB. YOGYAKARTA","DI Yogyakarta"],["LPK Global Ichsan Mandiri","Banten"],["LPK GLOBAL MANDIRI INDONESIA","Jawa Barat"],["LPK GLOBAL PARTNER BRIDGE","Jawa Barat"],["LPK GLOBALINDO YOGYAKARTA","DI Yogyakarta"],["LPK GRAHA LATIH EKSELENTA","DI Yogyakarta"],["LPK GRAHA LATIH EKSELENTA ( GLE )","DI Yogyakarta"],["LPK Gunamandiri","DKI Jakarta"],["LPK GUNUNG SERIBU PERMATA","Sumatera Utara"],["LPK Hadetama (LPK Hadetama Loba Hartana)","Jawa Barat"],["LPK HAMANA","Jawa Barat"],["LPK Hamaren","Jawa Barat"],["LPK HANGGUGO HAKWON","Jawa Barat"],["LPK HANGGUK NIPPON","Jawa Tengah"],["LPK HARAPAN INDAH","Jawa Barat"],["LPK HARAPAN PUTERA BANDUNG INDONESIA","Jawa Barat"],["LPK HARAPAN PUTERA INDONESIA","Jawa Timur"],["LPK HARVEST MAN INDONESIA","Jawa Barat"],["LPK Hashira Rizki Dunia","Jawa Barat"],["LPK HIBIKI ACADEMY","Bali"],["LPK HIDEAKI","Jawa Tengah"],["LPK Hideyoshi Medan","Sumatera Utara"],["LPK Higa Nusantara Jaya","Bali"],["LPK HIGASHI WAKAI INDONESIA","Nusa Tenggara Barat"],["LPK HIGLOB","DI Yogyakarta"],["LPK HIKARI BALI","Bali"],["LPK Hikari Haruka Indonesia","Sulawesi Utara"],["LPK HIKARI INDONESIA","Jawa Barat"],["LPK Hikari Jogja Mandiri","DI Yogyakarta"],["LPK HIKARI MAN POWER","Jawa Barat"],["LPK HIKARI MEGUMI INDONESIA","Jawa Barat"],["LPK HIKARI PUTRA MANDIRI","Jawa Tengah"],["LPK HIKARI SENSEIKU INDONESIA","Jawa Barat"],["LPK Hikari Sumut","Sumatera Utara"],["LPK HIMAWARI","Jawa Timur"],["LPK HINATA INDONESIA","Jawa Barat"],["LPK HIRO","Jawa Tengah"],["LPK HISHOU UNIVERSAL STYLE","Bali"],["LPK HORENSO INDONESIA (SO)","Jawa Barat"],["LPK HOSHI GAKUEN BALI","Bali"],["LPK HOTARU","DI Yogyakarta"],["LPK HUMAIRA AKIRA INSTITUTE","Jawa Barat"],["LPK HUMAN SELECT INDONESIA","Jawa Tengah"],["LPK IGATE WORLD INDONESIA","Bali"],["LPK IKAPEKSI MITRA SINERGI","Lampung"],["LPK Ilalang Gakkou","Jawa Tengah"],["LPK ILEADER GAKUIN CENTER","Jawa Barat"],["LPK IMPIAN SEMESTA RAYA","Jawa Barat"],["LPK INDOGLOBAL DUTA MANDIRI","Jawa Barat"],["LPK INDONESIA DOURYU INDRAMAYU","Jawa Barat"],["LPK INDONESIA JAPAN DEVELOPMENT WORK OF SKILL","Jawa Timur"],["LPK INDONESIA JAPAN MUSUBI","Jawa Barat"],["LPK INDONESIA NIPPON ANUGERAH","Jawa Barat"],["LPK Indopuraja Teknika","Jawa Barat"],["LPK INNOVATE","Jawa Barat"],["LPK INOVASI BIMBINGAN TERPERCAYA","Jawa Barat"],["LPK INOVASI CIPTA MANDIRI","Jawa Barat"],["LPK INSAN MANDIRI MEDIATAMA","Nusa Tenggara Barat"],["LPK INTERNASIONAL PERSONEL MANAJEMEN INDONESIA","Jawa Barat"],["LPK INTERNATIONAL PARTNERSHIP","Jawa Barat"],["LPK International Professional Intitute (IPI)","Jawa Barat"],["LPK IROHA","DI Yogyakarta"],["LPK ISMOYO JATI BERSINAR","Jawa Tengah"],["LPK IWA KYO INDONESIA","Jawa Tengah"],["LPK Jakarta Satu","Jawa Barat"],["LPK JANTRAS CIAMIS","Jawa Barat"],["LPK JAPAN EDUCATION GLOBAL","Jawa Tengah"],["LPK JAPAN INDO PERKASA","Sumatera Utara"],["LPK JAPAN INDONESIA ALIANSI","Banten"],["LPK JAPAN INTERNASIONAL INDONESIA","Jawa Barat"],["LPK JAPAN INTERSTUDY CENTER INDONESIA","DI Yogyakarta"],["LPK JAPAN MANDIRI INDONESIA","Jawa Tengah"],["LPK JAPAN SUNDA KEREN","Jawa Barat"],["LPK JAPINDO CHIBA REFORMA","Jawa Tengah"],["LPK JAPINDO KARAWANG","Jawa Barat"],["LPK Jaya Indonesia Berkarya","Jawa Barat"],["LPK JEA SERVICE INDONESIA","Jawa Barat"],["LPK JEMBATAN KARYA JEPANG","Banten"],["LPK JGI METRO","Lampung"],["LPK JI TRUST","Jawa Barat"],["LPK JIEMA","Lampung"],["LPK JINET","DKI Jakarta"],["LPK JINZIYA KLATEN INDONESIA","Jawa Tengah"],["LPK JIRITSU","Jawa Tengah"],["LPK JIRITSU NUSANTARA","Jawa Barat"],["LPK JOGJA KENSHU SENTA","DI Yogyakarta"],["LPK JOJO INTERNASIONAL GROUP","Jawa Barat"],["LPK Joshakha Putri Indonesia","Jawa Barat"],["LPK JTC Putra Solok Selatan","Sumatera Barat"],["LPK JULIAN INDONESIA IWATE","Sulawesi Utara"],["LPK JURUSAN UTAMA NIPPON","Nusa Tenggara Barat"],["LPK KACHI KOKORO","DKI Jakarta"],["LPK Kagayaki Training Center","Jawa Barat"],["LPK KAIDOU GAKUIN","Jawa Barat"],["LPK KANADE INDONESIA BERKAH","Jawa Timur"],["LPK Kanagara Satya Tama","Jawa Barat"],["LPK KANAZAWA","Jawa Tengah"],["LPK KANSHA INDONESIA CENTER","Jawa Tengah"],["LPK Kanzo Indonesia","Jawa Timur"],["LPK Karunia Dewata","Bali"],["LPK KARYA JAYA ABADI","Nusa Tenggara Barat"],["LPK KARYA SEJAHTERA BERSAMA","Banten"],["LPK KARYA SEMESTA SEJAHTERA","Jawa Barat"],["LPK KAWAMATA 29 INDONESIA","Lampung"],["LPK KAZOKU INDONESIA CENTER","Jawa Timur"],["LPK KEBUN","Jawa Barat"],["LPK Kelas Jepang Pangandaran (KJP)","Jawa Barat"],["LPK KEMANGA MAXIMA BERDIKARI","Jawa Barat"],["LPK Kenichi Japan Center (Furusato Tulungagung)","Jawa Timur"],["LPK KENJANI AMERTA INDONESIA","DI Yogyakarta"],["LPK KENJI JAYA PUTRA","Jawa Barat"],["LPK Kenzo","Jawa Barat"],["LPK KESSAKU INDONESIA","Jawa Barat"],["LPK KESUMA KARYA BANGSA","Jawa Timur"],["LPK KIBOU KAFKA SEJAHTERA","Jawa Barat"],["LPK Kibounohikari Internasional Indonesia","Sulawesi Utara"],["LPK KIRANA INDONESIA","Bali"],["LPK Kirei Jaya Mandiri Cirebon","Jawa Barat"],["LPK KIRIN JAPAN INDONESIA","Banten"],["LPK KISEKI MANDIRI","DI Yogyakarta"],["LPK Kiwamaru Academy","Jawa Barat"],["LPK KIYORAKA ASIA GLOBAL","Jawa Barat"],["LPK Kizoku","Jawa Barat"],["LPK Kizuna","Jawa Timur"],["LPK KIZUNA INDONESIA NIPPON","Banten"],["LPK KIZUNA WAWONII INDONESIA","Sulawesi Tenggara"],["Lpk Kochi Makmur Indonesia","Jawa Barat"],["LPK KOCHIRA BALI INDONESIA","Bali"],["LPK KOKORONO SIJI","Banten"],["LPK KOKUSAI JINZAI SUPPORT","Banten"],["LPK Komatsu Training Center","Jawa Barat"],["LPK KOPERASI KULAK MITRA PAKUAN ARDIN JABAR","Jawa Barat"],["LPK Kosai Center","Lampung"],["LPK KOTOBA CENTER CIREBON","Jawa Barat"],["LPK KOUFUKU DARUMA INDONESIA","Sumatera Utara"],["LPK KOUGAS WIJAYA NUSA","Jawa Timur"],["LPK KRESNA INFORMATIKA","Jawa Timur"],["LPK KRISTIKA MULIA SEJAHTERA","Jawa Tengah"],["LPK KUANTUM ABADI MITRA INDONESIA","Jawa Barat"],["LPK KUNAKARA GLOBAL ENERGI","Banten"],["LPK KYUSHU MANPOWER INDONESIA","Banten"],["LPK Lestari","Jawa Tengah"],["LPK LIA CENTRAL JAYA","Sulawesi Utara"],["LPK LINGUA GLOBAL UTAMA","Jawa Barat"],["LPK LINK","Bali"],["LPK LOGIKA INTERNASIONAL","Nusa Tenggara Barat"],["LPK LP2GM","Nusa Tenggara Barat"],["LPK LPB3A","Nusa Tenggara Barat"],["LPK LPJ BALI","Bali"],["LPK LPPR","Banten"],["LPK MACCA INSPIRASI NUSANTARA","Sulawesi Selatan"],["LPK MAGITA JAYA PERKASA","Jawa Tengah"],["LPK Maher Corp","Jawa Barat"],["LPK MAHMUDI FUKUMOTO INDONESIA","Jawa Barat"],["LPK MAJESTA FOUNDATOIN INDONESIA","Jawa Tengah"],["LPK Majime Indonesia","Jawa Barat"],["LPK MALEO GOGAKUIN PALU","Sulawesi Tengah"],["LPK MAMORU GLOBAL PARTNERS","Jawa Barat"],["LPK MAMORU NIHONGO GAKKOU","Jawa Barat"],["LPK MANABU INSAN MULIA","Jawa Timur"],["LPK Manpower Indonesia Jepang","Jawa Barat"],["LPK MANTIS (Mandiri Tiga Serangkai)","Jawa Barat"],["LPK MARIKANGEN MANDIRI","Jawa Barat"],["LPK MARTANI","Jawa Tengah"],["LPK MASARU SKILL TRAINING","Kepulauan Riau"],["LPK Masashi Gakkou Indonesia","Jawa Timur"],["LPK Masayu Gakkou","Jawa Timur"],["LPK MASAYUKI MITRA UTAMA","Jawa Barat"],["LPK MASSAIHARA","Jawa Barat"],["LPK MASTER","Jawa Tengah"],["LPK Masutomo Jaya Utama","Jawa Barat"],["LPK MATAHARI BULAN JEPANG INDONESIA","Banten"],["LPK MATAHARI PERDANA","Jawa Barat"],["LPK MATAHARI TERBIT","Sulawesi Utara"],["LPK MAU YAKIN BISA","DI Yogyakarta"],["LPK MEGUMI","DI Yogyakarta"],["LPK Megumi (Bandung)","Jawa Barat"],["LPK MENCETAK INSAN MANDIRI","Jawa Barat"],["LPK MENTARI ASA BALI","Bali"],["LPK MERAKI ASA KHATULISTIWA","Jawa Barat"],["LPK Midori Gakkou","Jawa Tengah"],["LPK Midori Gakuin Center","Jawa Barat"],["Lpk minna no hiroba","Jawa Barat"],["LPK MINNANO MIRAI ACADEMY","DI Yogyakarta"],["LPK Minori","Jawa Barat"],["LPK MINORI MEDAN","Sumatera Utara"],["LPK MIRAI GRESIK","Jawa Timur"],["LPK MIRAI MUKI INDONESIA","Nusa Tenggara Barat"],["Lpk Mirai Nusantara","Jawa Barat"],["LPK Miraino Hashi Jaya","Jawa Barat"],["LPK Mitra Aditama","Jawa Tengah"],["LPK Mitra Asia","Jawa Timur"],["LPK MITRA BUDI LESTARI","Jawa Tengah"],["LPK MITRA DUTA BALI","Bali"],["LPK Mitra Edukai","Sulawesi Tengah"],["LPK MITRA JAYA INDONESIA","Jawa Tengah"],["LPK Mitra Jinzai Indonesia","Jawa Barat"],["LPK MITRA KREASI PANDIKA","Lampung"],["LPK MITRA MARU GROUP","Sumatera Utara"],["LPK Mizuno Semangat Bangsa","Jawa Barat"],["LPK Mogi Asia Prima","Banten"],["LPK MOMIJI","Jawa Tengah"],["LPK MOMIJI GAKUEN","Jawa Tengah"],["LPK MOMOTARO NIHONGO GAKKOU","Jawa Barat"],["LPK MORI CENTRE","Sumatera Utara"],["LPK MUDA BERDAYA NUSANTARA","Jawa Barat"],["LPK MUGEN (Multi Generasi Indonesia)","DKI Jakarta"],["LPK Mulia Mandiri Abadi","Jawa Barat"],["LPK MULIA MANDIRI INDONESIA","Jawa Barat"],["LPK Mulia Meisou Indonesia","Jawa Barat"],["LPK MULIA UTAMA LOMBOK","Nusa Tenggara Barat"],["LPK MULYA CIPTA MANDIRI","Jawa Barat"],["LPK MUSHA","Jawa Tengah"],["LPK MUSHA Tangerang","Banten"],["LPK MUSUBU","Bali"],["LPK MUTIARA PRATAMA GAKKOU","Jawa Tengah"],["LPK NAGANO LANGUAGE CENTER","Jawa Tengah"],["LPK Nagomi Kaigo Gakko","Jawa Barat"],["LPK NAGOYA COURSE CENTER","Lampung"],["LPK Nakayoshi Gakuin Center","Jawa Barat"],["LPK NAYAKA","Jawa Barat"],["LPK NEPMA LENTERA INDONESIA","Jawa Barat"],["LPK NICHINI KAIGO SCHOOL","Nusa Tenggara Barat"],["LPK NIHON SAHABAT BERSAMA","Jawa Tengah"],["LPK Nika Nusantara Global","Jawa Timur"],["LPK NIKKOU SKR INDONESIA","Jawa Barat"],["LPK NIPPON GATE INDONESIA","Banten"],["LPK NISHI JAWA JISSHU SENTA","Jawa Barat"],["LPK NISSHO SETIA INDONESIA","Banten"],["LPK NOBORI SEIKO INDONESIA","Jawa Barat"],["LPK Nomura Indonesia","Jawa Barat"],["LPK NON STYLE INTERNATIONAL SCHOOL","Nusa Tenggara Barat"],["LPK NUR MADINAH TULUNGAGUNG","Jawa Timur"],["LPK NUSANTARA GAKKOU BANYUWANGI","Jawa Timur"],["LPK Obos Ryoushin Indonesia","Jawa Barat"],["LPK Oisca Indonesia","Jawa Barat"],["LPK OMOIYARI PERMATA INDONESIA","Jawa Timur"],["LPK ONE CREATIVES INDONESIA","Jawa Barat"],["LPK ONE PIECE INDONESIA","Jawa Barat"],["LPK ONOU ACADEMY INDONESIA","Jawa Barat"],["LPK OOSAKA GAKKOU","Jawa Timur"],["LPK ORINES","DKI Jakarta"],["LPK ORION HARMONI MANDALA","Jawa Barat"],["LPK OSAMARU JAPANESE GAKKOU","Sumatera Selatan"],["LPK OSIN","Jawa Barat"],["LPK PEMABA","Sumatera Utara"],["LPK PERMATA MUTIARA INDONESIA","Jawa Barat"],["LPK PERWITA NUSARAYA","Jawa Timur"],["LPK PRAMUDITA CIKARANG","Jawa Barat"],["LPK PRIMA DUTA SEJATI","Jawa Timur"],["LPK PRO-DIGI","Banten"],["LPK PRODIGI","Banten"],["LPK PROGRES INTI SOLUSI","Jawa Tengah"],["LPK PROKLAMATOR","Sumatera Barat"],["LPK PT AMARTA BANGUN INDONESIA","Jawa Barat"],["LPK PT ANUGERAH JAPAN INDONESIA","Jawa Barat"],["LPK PT ARK JINZAI SOLUSI","Nusa Tenggara Barat"],["LPK PT JAPAN INDONESIA ASAORI","Bali"],["LPK PT Kibi Momotaro Indonesia","Jawa Barat"],["LPK PT MJI Education service","Jawa Barat"],["LPK PT Sinar Makmur Jaya","Jawa Timur"],["LPK PT. ARIYO SURYANGGONO PERKASA","Jawa Tengah"],["LPK PT. BARAYA INDONESIA GLOBAL","Jawa Barat"],["LPK PT. GAPINDO GEMILANG PRESTASI INDONESIA","Sumatera Utara"],["LPK PT. TATSUYA PERKASA SINGARA","Jawa Barat"],["LPK PUDJI UTAMI","Jawa Barat"],["LPK PURNA YUDHA PRAKASA","Jawa Barat"],["LPK PUSAKA MULIA INSANI","Jawa Timur"],["LPK PUSPA SETYA ABADI","DI Yogyakarta"],["LPK PUTRA JABUNG BERKARYA","Jawa Barat"],["LPK Putra Mandiri Berkarya","Jawa Barat"],["LPK PUTRA PUTRI INDONESIA","Jawa Barat"],["LPK Putri Tunggal Jayaabadi","Sumatera Selatan"],["LPK PUTRI YANG MANDIRI","Jawa Barat"],["LPK QUEEN SHIAWASE INDONESIA","Sulawesi Tengah"],["LPK RAFTEL SATYA INDONESIA","Jawa Barat"],["LPK RAJASA INTAMA","Banten"],["LPK RANAH SAIYO SAKATO","Sumatera Barat"],["LPK Rank-A INDONESIA","Jawa Barat"],["LPK Raya Permata Mandiri","Jawa Tengah"],["LPK Regisa Foundation","Jawa Barat"],["LPK Rejeki Langgeng Makmur","Banten"],["LPK Rekadaya Karsa Utama","Jawa Timur"],["LPK Rizky","Belum dipetakan"],["LPK RSP TRAINING CENTER","Jawa Barat"],["LPK RYOSHIN HARAPAN EDUKASI","Jawa Timur"],["LPK Sahabat Anak dan Remaja Kreatif (SAHARA)","Jawa Barat"],["LPK SAHABAT JEPANG INDONESIA","Jawa Timur"],["LPK SAHAJA","Jawa Barat"],["LPK SAITAMA JAPANESE LANGUAGE SCHOOL","Jawa Tengah"],["LPK SAKURA ANGKASA SEJAHTERA","Nusa Tenggara Barat"],["LPK Sakura Artha Bhuwana","Bali"],["LPK SAKURA BINA CITA","Jawa Barat"],["LPK SAKURA EDUCATION","Sumatera Utara"],["LPK SAKURA GAKUIN","Jawa Tengah"],["LPK SAKURA INDONESIA","Lampung"],["LPK SAKURA MANDIRI INDONESIA","Jawa Barat"],["LPK SAKURA MEDIKA INDONESIA","Sulawesi Selatan"],["LPK Sakura Mekar","Sumatera Barat"],["LPK SAKURA MITRA INTERNASIONAL","Banten"],["LPK Salunglung Sabayantaka","Bali"],["LPK SANTANE","DKI Jakarta"],["LPK SANTI NIHON GAKKOU","Jawa Timur"],["LPK Sarekah Insan Atama Foundation","DKI Jakarta"],["LPK SAVA JAYA ANUGERAH","Jawa Barat"],["LPK Seafer Sumber Daya","Jawa Tengah"],["LPK SEIHOU JAYA INDONESIA","Jawa Barat"],["LPK SEIKO SUKAPURA INDONESIA","Jawa Barat"],["LPK SEIKOU AGENG","Lampung"],["LPK SEIKOU EDUCATION","Sumatera Utara"],["LPK Seikou Global Mandiri","Jawa Barat"],["LPK SEIKOU INDRAMAYU","Jawa Barat"],["LPK SEKAI","Sumatera Utara"],["LPK SEKAI HIKARI INDONESIA","Jawa Barat"],["LPK SEKAI INDONESIA","Jawa Barat"],["LPK SEKAI MIRAI CEMERLANG INDONESIA","Sulawesi Tengah"],["LPK SEKAI MUSTIKA","Jawa Barat"],["LPK SEMESTA INDAH INDONESIA","Banten"],["LPK SENTOSA KARYA ADITAMA","Jawa Barat"],["LPK SEOULINA","Jawa Barat"],["LPK SERBAINDO","Jawa Tengah"],["LPK Shiawase","Jawa Tengah"],["LPK Shiawase Global Indonesia","Jawa Barat"],["LPK Shiawase Lestari Indonesia","Jawa Tengah"],["LPK SHINBASHI HUMAN RESOURCES INDONESIA","DKI Jakarta"],["LPK SHINCHOKU INDONESIA","Jawa Barat"],["LPK SHINICHI GAKUEN","Jawa Timur"],["LPK SHINJIRU MIRAI INDONESIA","Sulawesi Selatan"],["LPK Shinju","Jawa Tengah"],["LPK SHINORI INDONESIA CENTER","Nusa Tenggara Barat"],["LPK SHINRAI JAPAN INDONESIA","Jawa Barat"],["LPK SHINZOU PANCA INDONESIA","Jawa Tengah"],["LPK SHIRO KUMA INDONESIA","Jawa Barat"],["LPK Shokason Juku Indonesia","Jawa Barat"],["LPK SINAR INDONESIA","Jawa Tengah"],["LPK SINAR TERANG BERSATU","Bali"],["LPK Smart College","Sumatera Barat"],["LPK Smart Kids","Lampung"],["LPK SMART PLUS ACADEMY","Lampung"],["LPK SO BITODE WIRA INDONESIA","Jawa Barat"],["LPK SO KIWARI KARYA MASAGI","Jawa Barat"],["LPK SO KOKORO BREBES","Jawa Tengah"],["LPK SO OETOMO DIKLAT MAGANG JEPANG","Jawa Tengah"],["LPK SO PT MITRA BAHARI INDONESIA","Bali"],["LPK SOLUSI TERAMPIL GLOBAL","Jawa Timur"],["LPK SRI JAYA DWIPHA","Bali"],["LPK Sudirman Banjarnegara","Jawa Tengah"],["LPK Suka Bagja Indonesia Jaya","Jawa Barat"],["LPK SUMBER JASA KREATIF","Jawa Timur"],["LPK SUPIT URANG PERKASA","Jawa Timur"],["LPK TACHIBANA TRAINING CENTER","Jawa Barat"],["LPK Taihou Fusion Organization Indonesia Japan","Jawa Barat"],["LPK TAJI","Nusa Tenggara Barat"],["LPK TAKAHASHI INDONESIA","Jawa Timur"],["LPK TAKASHI MITSUYA INDONESIA","Lampung"],["LPK TAKUMI","Jawa Barat"],["LPK TAMASHII","Sumatera Utara"],["LPK TENSEI AKADEMI INDONESIA","Jawa Barat"],["LPK Terakoya","Bali"],["LPK TERATAI GOGAKUIN","Jawa Tengah"],["LPK Tiaranas Ronagemilang","Jawa Barat"],["LPK TIGA KSATRIA INDONESIA","Jawa Barat"],["LPK TJOKRO BAKTI PERTIWI","DKI Jakarta"],["LPK TOEI TEKNOLOGI INDONESIA","Jawa Barat"],["LPK TOMO GRAHA KIRANA","Jawa Barat"],["LPK Tomoni Marawa Abadi","Jawa Barat"],["LPK TORISE INDONESIA GLOBAL","DKI Jakarta"],["LPK TOTAL BALI SEJAHTERA","Bali"],["LPK TOYO MANDIRI","Jawa Tengah"],["LPK Tri Pandu Luas Eduka","Jawa Tengah"],["LPK Trijasa","Sumatera Selatan"],["LPK Trimitra Matahari Mandiri","Jawa Barat"],["LPK TSUBAME JAPANESE LANGUAGE TRAINING CENTER","Jawa Barat"],["LPK TSUNAGARU INDONESIA","Sulawesi Selatan"],["LPK TSUNAGU BALI INTERNATIONAL","Bali"],["LPK TSUNAGU JAPAN INDONESIA","Sulawesi Utara"],["LPK TUNAS PERSADA INDONESIA","Jawa Tengah"],["LPK Uchumaru","DI Yogyakarta"],["LPK UNIVERSAL JAPAN COURSE","Jawa Tengah"],["LPK Universal Language Skills","Jawa Barat"],["LPK Universitas Merdeka Malang","Jawa Timur"],["LPK Upskill Seek Management","Nusa Tenggara Barat"],["LPK Urara indonesia","Jawa Barat"],["LPK VIVA CIPTA MIRAI","Jawa Timur"],["LPK WADAH PERINTIS MUDA","Jawa Barat"],["LPK WAHANA DANAU INDAH","Banten"],["LPK WAKASHIO GAKKOU","Jawa Tengah"],["LPK WAKAWASHI MANDIRI INDONESIA","DI Yogyakarta"],["LPK WISMA BERKAH SEJAHTERA","Jawa Tengah"],["LPK Wiwitan Baru Sukabumi","Jawa Barat"],["LPK WORLD TRAINING CENTER","Bali"],["LPK Yamamori","Lampung"],["LPK Yasri Cirebon","Jawa Barat"],["LPK YASUI ABADI","Jawa Tengah"],["LPK Yawata Edukasi Senter","Sulawesi Selatan"],["LPK YAYASAN HINODE ABADI INDONESIA","Jawa Barat"],["LPK YAYASAN JABUNG MAKMUR PERKASA","Jawa Barat"],["LPK Yayasan Japan Technical Center","Jawa Barat"],["LPK Yayasan Japan Technical Intern Trainee Support Center","Jawa Barat"],["LPK YAYASAN KASHIKOI JAPANESE TRAINING CENTER","Jawa Barat"],["LPK Yayasan Lengkong Kita Nuaya","Sulawesi Utara"],["LPK YAYASAN MATSUSHITA GOBEL","DKI Jakarta"],["LPK YAYASAN OMOTENASHI","Sulawesi Selatan"],["Lpk Yayasan Putra Harapan Bangsa","Jawa Barat"],["LPK Yayasan Semarak Pendidikan Indonesia","Banten"],["LPK YAYASAN SUNDAGAIYA","Jawa Barat"],["LPK YAYASAN YADEFFA BINA CENDIKIA","Banten"],["LPK YOAKE CAHAYA INDONESIA","Jawa Barat"],["LPK YOGA MUSTIKA PERSADA","DI Yogyakarta"],["LPK YONASINDO INTRA PRATAMA","Banten"],["LPK YORISOI CAREGIVER INDONESIA","Jawa Tengah"],["LPK Yukari Japan Indonesia","Jawa Barat"],["LPK YUKI MULIA BERSAMA","Jawa Tengah"],["LPK YUKO TESA MIRAI","Sumatera Barat"],["LPK YUME HOSHI EDUCATION","Sumatera Utara"],["LPK YUMNAA ARSY KARA","Jawa Barat"],["LPK YUTA TENGKER MULIA","Sulawesi Utara"],["LPK YUTAKA EDUCATION CENTER","Jawa Barat"],["LPK YUUKI SHORAI INDONESIA","Jawa Barat"],["LPK Yuuki Training Center Indonesia","Jawa Barat"],["LPK Zai Japan","Banten"],["LPK ZEN TRAINING CENTER","Jawa Barat"],["LPK ZURI'S GAKKOU","Sumatera Barat"],["LPK. AISHIRO GAKUEN","Jawa Tengah"],["LPK. BINA KAIGOKANGO INDONESIA CIWARUGA","Jawa Barat"],["LPK. KANPEKI JAYA MAKMUR","Jawa Barat"],["LPK. OVICK COMPUTER","Jawa Barat"],["LPK. PACIFIC MARINE SCHOOL","DI Yogyakarta"],["LPK. PT KINKI SULTRA SINERGI","Sulawesi Tenggara"],["LPK. SAIKO JAYA SUKSES","Jawa Barat"],["LPKN MATARAM","Nusa Tenggara Barat"],["LPKS AGS JAPAN GAKKOU","Jawa Tengah"],["LPKS Assyuro Lombok Creative ALC","Nusa Tenggara Barat"],["LPKS BALI TOSHA LOMBOK KOCHI","Nusa Tenggara Barat"],["LPKS BINTANG INDO CORPORA","Jawa Tengah"],["LPKS Cendekia Muslim","Sumatera Barat"],["LPKS EIKO GAKKOU","Jawa Tengah"],["LPKS HIKARI - NBP","Jawa Tengah"],["LPKS HOTEL & CRUISE INTERNATIONAL","Bali"],["LPKS JAPAN GO","Jawa Tengah"],["LPKS KIIROI HANA GAKKOU PURWOREJO","Jawa Tengah"],["LPKS KOGAS NUSANTARA","Jawa Timur"],["LPKS LENTERA MAGELANG","Jawa Tengah"],["LPKS PALAPA MUDA INDONESIA","Jawa Tengah"],["LPKS Putra Duta Pembangunan","Jawa Timur"],["LPKS RISKY BERKAH JAYA","Jawa Tengah"],["LPKS SHANKARA","Jawa Tengah"],["LPKS SHIYUU (SEMESTA HARAPAN INDONESIA YULI UTAMI","Jawa Tengah"],["LPKS SONAGI","Jawa Tengah"],["LPKS X-JAPAN","Jawa Tengah"],["LPKS YEONGNIHEYO","Jawa Tengah"],["LPP ENTER","Kalimantan Selatan"],["Magdy Indonesia","Jawa Tengah"],["MAJIME TRAINING CENTRE","Sumatera Utara"],["Matahari Nusantara Sentosa","Jawa Barat"],["Matsumoto Indonesia","Lampung"],["MAYAGI GLOBAL SWASTIKA","Jawa Barat"],["MEGA ASIA CENDEKIA","Jawa Barat"],["Megumi Jaindo Cooperation","Sulawesi Selatan"],["MIRAE LANGUAGE CENTER CIREBON","Jawa Barat"],["MITRA EDUKASI SUMBERDAYA","Jawa Barat"],["MOMIJI PADANG GAKUIN","Sumatera Barat"],["NAVREN MAJU BERSAMA","Jawa Timur"],["Nawasena","DKI Jakarta"],["NCL Madiun","Jawa Timur"],["NGC Education Center","Jawa Timur"],["NISHIDA GROUP INDONESIA","Sumatera Utara"],["Passion Japan Indonesia","Jawa Tengah"],["PRIMA DUTA SEJATI MALANG","Jawa Timur"],["PT ALDIKA TALENTA MUDA","Jawa Barat"],["PT Cahaya Subarashi Indonesia","Riau"],["PT Fuji Bijak Prestasi","DKI Jakarta"],["PT GARUDA SURYA MANDIRI","Jawa Barat"],["PT GLOBAL MERCY INDONESIA","Jawa Tengah"],["PT IMPIAN PROFESI INTERNASIONAL","DKI Jakarta"],["PT INDRAMAYU KAN JAPAN","Jawa Barat"],["PT JAPANNESIA LANGUAGE SCHOOL","Jawa Barat"],["PT JIAEC","Jawa Barat"],["PT JITCA INDAH PRATAMA","Jawa Barat"],["PT MSS HUB GROUP INDONESIA","Sumatera Utara"],["PT Tiga Multi Global","Jawa Barat"],["PT Wiyata Indo Global","DKI Jakarta"],["PT. BIMA YOSHINDO HUTAMA","Jawa Barat"],["PT. DELLA DING SHENG INDONESIA","Jawa Barat"],["PT. Jakaruta Global Group","DKI Jakarta"],["PT. LPK Mitra Sarana Sejahtera","Jawa Timur"],["PT. Media Hati","Jawa Timur"],["PT. SINAR WORLD INDONESIA","Jawa Barat"],["PT. YOTSUBA UNIVERSAL INDONESIA","Jawa Timur"],["PT.TACHI GAKKOU INTERNUSA","Jawa Tengah"],["Pusat International Study Connect","Kalimantan Selatan"],["Pusat Pelatihan Kerja Daerah Jakarta Pusat","DKI Jakarta"],["Pusat Pelatihan Kerja Daerah Jakarta Selatan","DKI Jakarta"],["Pusat Pelatihan Kerja Daerah Jakarta Utara","DKI Jakarta"],["Pusat Pelatihan Kerja Pengembangan Industri","DKI Jakarta"],["Pusat Pelatihan Pertanian","DKI Jakarta"],["RAFTEL SAKTI INDONESIA","Jawa Barat"],["RAMSINDO MITRA SUKSES - SRAGEN","Jawa Tengah"],["REMINDO YUME UTAMA","Jawa Tengah"],["Rikai Dougaku Senta Indonesia","Jawa Barat"],["Rumah Cipta Kerja","Jawa Barat"],["RYU NUSANTARA","Jawa Barat"],["SAHABAT HIKARI INDONESIA","Jawa Barat"],["SARI AGUNG ABADI JAYA","Jawa Tengah"],["SATOSHI DAMARA INDONESIA","Jawa Tengah"],["SEIKO SUPPORT CENTER INDONESIA","Jawa Barat"],["SEIKOUNO MICHI INDONESIA","Banten"],["SHINSOU GAKKOU","Jawa Barat"],["Shintomo Golden Indonesia","Jawa Barat"],["STIKES Estu Utomo","Jawa Tengah"],["SUBANG JAPANASE LANGUAGE CENTER","Jawa Barat"],["SUKAKU BERSAMA ABADI","Jawa Timur"],["SUMBER DAYA GENERASI MANDIRI","Jawa Barat"],["Tadashi Samudera Global","Jawa Tengah"],["TAIYOUKO GAKUIN CENTER","Bengkulu"],["The Japan Foundation, Jakarta","DKI Jakarta"],["TOYA CREATIVE INSTITUTE","Sulawesi Tengah"],["Universitas Dian Nuswantoro","Jawa Tengah"],["Universitas Diponegoro","Jawa Tengah"],["Universitas Gadjah Mada","DI Yogyakarta"],["Universitas Hasanuddin","Sulawesi Selatan"],["Universitas Indonesia","Jawa Barat"],["Universitas Islam Batik Surakarta","Jawa Tengah"],["Universitas Jenderal Achmad Yani Yogyakarta","DI Yogyakarta"],["Universitas Jenderal Soedirman","Jawa Tengah"],["Universitas Muhammadiyah Makassar","Sulawesi Selatan"],["Universitas Muhammadiyah Yogyakarta","DI Yogyakarta"],["Universitas Negeri Yogyakarta","DI Yogyakarta"],["Universitas Padjadjaran","Jawa Barat"],["Universitas Palangka Raya","Kalimantan Tengah"],["Universitas Pembangunan Nasional Veteran Yogyakarta","DI Yogyakarta"],["Universitas Pertamina","DKI Jakarta"],["Universitas Slamet Riyadi","Jawa Tengah"],["Universitas Tidar","Jawa Tengah"],["Universitas Tunas Pembangunan","Jawa Tengah"],["Universitas Veteran Bangun Nusantara","Jawa Tengah"],["UPT BLK DINAS TENAGA KERJA","Jawa Barat"],["UPT Pelatihan Kerja dan Produktivitas Tenaga Kerja Provinsi Kalimantan Barat","Kalimantan Barat"],["UPTD BALAI LATIHAN KERJA KABUPATEN CIANJUR","Jawa Barat"],["UPTD BLK DISKOPNAKER KABUPATEN KERINCI","Jambi"],["UPTD BLK Indramayu","Jawa Barat"],["UPTD BLKI ACEH UTARA","Aceh"],["UPTD Kawasan Sains dan Teknologi Solo Technopark","Jawa Tengah"],["UPTD Latihan Kerja Disnaker Kabupaten Ciamis","Jawa Barat"],["UPTD Layanan Terpadu Satu Atap Pekerja Migran Indonesia","Jawa Barat"],["Widuri Training Centre","Jawa Tengah"],["WORLD HORENSO INDONESIA","Jawa Barat"],["Yamasaki Training Indonesia","Jawa Barat"],["YAYASAN ASIAN CULTURE AND TECHNOLOGY INDONESIA","Bali"],["Yayasan Bahasa dan Edukasi Little Bee","Bengkulu"],["Yayasan Bina Generasi Bangsa (BGB FOUNDATION)","Jawa Barat"],["YAYASAN DWIPAHARA BALI","Bali"],["YAYASAN DWIPAYANA CIPTA KARYA","Bali"],["YAYASAN JISSHO","Sumatera Utara"],["YAYASAN MAJESTA BOYOLALI","Jawa Tengah"],["YAYASAN SHIN INDONESIA","Sulawesi Selatan"],["YORISOI CENDEKIAWAN INSAN ATAMA","DI Yogyakarta"],["YUKIMAGA ABADI","Jawa Tengah"],["Yutaka Mitra Indonesia","Jawa Tengah"]];
+
+/* [ISO, nama negara, kode telepon] — Indonesia default */
+const COUNTRIES = [
+  ['ID','Indonesia','+62'],['JP','Jepang','+81'],['MY','Malaysia','+60'],['SG','Singapura','+65'],
+  ['KR','Korea Selatan','+82'],['TW','Taiwan','+886'],['HK','Hong Kong','+852'],['CN','China','+86'],
+  ['PH','Filipina','+63'],['TH','Thailand','+66'],['VN','Vietnam','+84'],['BN','Brunei','+673'],
+  ['KH','Kamboja','+855'],['LA','Laos','+856'],['MM','Myanmar','+95'],['TL','Timor Leste','+670'],
+  ['IN','India','+91'],['BD','Bangladesh','+880'],['PK','Pakistan','+92'],['LK','Sri Lanka','+94'],['NP','Nepal','+977'],
+  ['AU','Australia','+61'],['NZ','Selandia Baru','+64'],['US','Amerika Serikat','+1'],['CA','Kanada','+1'],
+  ['GB','Inggris','+44'],['IE','Irlandia','+353'],['DE','Jerman','+49'],['FR','Prancis','+33'],['NL','Belanda','+31'],
+  ['IT','Italia','+39'],['ES','Spanyol','+34'],['CH','Swiss','+41'],['SE','Swedia','+46'],['NO','Norwegia','+47'],
+  ['PL','Polandia','+48'],['RU','Rusia','+7'],['TR','Turki','+90'],['SA','Arab Saudi','+966'],['AE','Uni Emirat Arab','+971'],
+  ['QA','Qatar','+974'],['KW','Kuwait','+965'],['EG','Mesir','+20'],['ZA','Afrika Selatan','+27'],['BR','Brasil','+55'],['MX','Meksiko','+52']
+];
+
+/* ---------- Helper ---------- */
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const flag = iso => String.fromCodePoint(...[...iso].map(c => 127397 + c.charCodeAt(0)));
+const pad = n => String(n).padStart(2, '0');
+const isoDate = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+const now = new Date();
+const TODAY = isoDate(now);
+const maxD = new Date(now); maxD.setFullYear(maxD.getFullYear() + 3);
+const MAXD = isoDate(maxD);
+
+const ORDER = ['nama','email','wa','lpk','pulang','ig','tiktok','fb','alamat','aktivasi','hp'];
+const REQUIRED = ['nama','email','wa','pulang','ig','tiktok','alamat','aktivasi','hp'];
+const SAVE_IDS = [...ORDER, 'cc'];
+
+const field = id => document.querySelector(`[data-field="${id}"]`);
+
+/* ======================================================
+   LOADING (awal & kirim) — dengan persentase
+   ====================================================== */
+const OV = (() => {
+  const el = $('ov'), pctEl = $('ovPct'), stageEl = $('ovStage'), ttl = $('ovTitle'), arc = $('ovArc'), note = $('ovNote');
+  const C = 2 * Math.PI * 80;
+  arc.style.strokeDasharray = C;
+  let v = 0, manual = 0, raf = 0, stages = [], cap = 0, tau = 1, t0 = 0, finishing = false, resolveDone = null, finalText = '';
+
+  function paint() {
+    arc.style.strokeDashoffset = C * (1 - v / 100);
+    pctEl.textContent = Math.floor(v);
+    if (finishing && v >= 100) { stageEl.textContent = finalText; return; }
+    for (let i = stages.length - 1; i >= 0; i--) {
+      if (v >= stages[i][0]) { if (stageEl.textContent !== stages[i][1]) stageEl.textContent = stages[i][1]; break; }
+    }
+  }
+  function loop(ts) {
+    const dt = (ts - t0) / 1000;
+    const timeT = cap ? cap * (1 - Math.exp(-dt / tau)) : 0;
+    const target = finishing ? 100 : Math.max(manual, timeT);
+    if (target > v) {
+      const step = finishing ? Math.max((target - v) * 0.14, 0.8) : Math.max((target - v) * 0.1, 0.1);
+      v = Math.min(target, v + step);
+    }
+    paint();
+    if (finishing && v >= 100) {
+      v = 100; paint(); el.classList.add('ok');
+      cancelAnimationFrame(raf);
+      if (resolveDone) { const r = resolveDone; resolveDone = null; r(); }
+      return;
+    }
+    raf = requestAnimationFrame(loop);
+  }
+  return {
+    open(o) {
+      cancelAnimationFrame(raf);
+      v = 0; manual = 0; finishing = false; resolveDone = null;
+      stages = o.stages || []; cap = o.cap || 0; tau = o.tau || 1;
+      ttl.textContent = o.title || ''; note.textContent = o.note || '';
+      stageEl.textContent = stages.length ? stages[0][1] : '';
+      el.classList.remove('ok'); el.classList.add('on');
+      t0 = performance.now(); paint();
+      raf = requestAnimationFrame(loop);
+    },
+    set(x) { manual = Math.max(manual, x); },
+    finish(text) {
+      finishing = true; finalText = text || 'Selesai';
+      return new Promise(r => { resolveDone = r; });
+    },
+    close() { cancelAnimationFrame(raf); el.classList.remove('on'); }
+  };
+})();
+
+/* Loading awal */
+OV.open({
+  title: 'Menyiapkan formulir',
+  stages: [[0,'Memuat tampilan…'],[35,'Memuat daftar LPK…'],[70,'Memulihkan isian tersimpan…']],
+  cap: 88, tau: 0.9
+});
+
+/* ======================================================
+   VALIDASI
+   ====================================================== */
+function normHandle(v) {
+  v = (v || '').trim()
+    .replace(/^https?:\/\/(www\.|m\.)?(instagram\.com|tiktok\.com)\//i, '')
+    .replace(/[/?#].*$/, '')
+    .replace(/^@+/, '');
+  return v;
+}
+function dateErr(v, label) {
+  if (!v) return `${label} wajib diisi`;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return 'Format tanggal belum benar';
+  if (v < TODAY) return 'Pilih tanggal hari ini atau sesudahnya';
+  if (v > MAXD) return 'Cek lagi tahunnya ya';
+  return '';
+}
+const V = {
+  nama(v) {
+    if (!v) return 'Nama wajib diisi';
+    if (v.length < 3) return 'Tulis nama lengkap, minimal 3 huruf';
+    if (/\d/.test(v)) return 'Nama tidak boleh berisi angka';
+    return '';
+  },
+  email(v) {
+    if (!v) return 'Email wajib diisi';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Format email belum benar, contoh: nama@gmail.com';
+    return '';
+  },
+  wa(v) {
+    if (!v) return 'Nomor WhatsApp wajib diisi';
+    if ($('cc').value === 'ID') {
+      if (v[0] !== '8') return 'Nomor Indonesia diawali angka 8 (tanpa 0), contoh 81234567890';
+      if (v.length < 9 || v.length > 12) return 'Panjang nomor belum sesuai (9–12 angka)';
+    } else if (v.length < 6 || v.length > 14) return 'Panjang nomor belum sesuai';
+    return '';
+  },
+  pulang: v => dateErr(v, 'Tanggal rencana pulang'),
+  ig(v) {
+    if (!v) return 'Instagram wajib diisi';
+    if (!/^[A-Za-z0-9._]{1,30}$/.test(v)) return 'Cukup tulis username-nya, contoh: siti.rahayu';
+    return '';
+  },
+  tiktok(v) {
+    if (!v) return 'TikTok wajib diisi';
+    if (!/^[A-Za-z0-9._]{2,24}$/.test(v)) return 'Cukup tulis username-nya, contoh: siti.rahayu';
+    return '';
+  },
+  fb(v) { return v && v.length < 2 ? 'Tulis nama akun atau link profil' : ''; },
+  alamat(v) {
+    if (!v) return 'Alamat wajib diisi';
+    if (v.length < 12) return 'Alamat terlalu singkat, tulis selengkap mungkin';
+    if (!/\d{3}\s?-?\s?\d{4}/.test(v)) return 'Tambahkan kode pos 7 angka, contoh 135-0063';
+    return '';
+  },
+  aktivasi: v => dateErr(v, 'Tanggal aktivasi'),
+  hp(v) {
+    if (!v) return 'Merk & tipe HP wajib diisi';
+    if (v.length < 3) return 'Tulis merk dan tipe, contoh: iPhone 13';
+    return '';
+  }
+};
+
+function val(id) {
+  const v = $(id).value;
+  if (id === 'ig' || id === 'tiktok') return normHandle(v);
+  if (id === 'wa') return v.replace(/\D/g, '');
+  if (id === 'alamat') return v.trim();
+  return v.trim().replace(/\s+/g, ' ');
+}
+function errOf(id) { return V[id] ? V[id](val(id)) : ''; }
+
+function check(id, showErr) {
+  const f = field(id); if (!f) return '';
+  const v = val(id), err = errOf(id);
+  f.classList.toggle('is-valid', !err && !!v);
+  if (showErr || f.classList.contains('is-invalid')) {
+    f.classList.toggle('is-invalid', !!err);
+    const m = f.querySelector('.msg'); if (m) m.textContent = err;
+  }
+  return err;
+}
+
+const barFill = $('barFill'), progTxt = $('progTxt'), card = $('form');
+function updateProgress() {
+  const done = REQUIRED.filter(id => !errOf(id)).length;
+  barFill.style.width = (done / REQUIRED.length * 100) + '%';
+  $('bar').classList.toggle('full', done === REQUIRED.length);
+  progTxt.textContent = done === REQUIRED.length ? 'Siap dikirim' : `${done} / ${REQUIRED.length}`;
+  card.classList.toggle('ready', done === REQUIRED.length);
+}
+
+/* ======================================================
+   PENYIMPANAN OTOMATIS (tahan HP mati / restart)
+   ====================================================== */
+let storageOK = true, subId = null;
+const newId = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'id-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+
+function pulseDot() { const d = $('dot'); d.classList.remove('pulse'); void d.offsetWidth; d.classList.add('pulse'); }
+function save() {
+  if (!storageOK) return;
+  try {
+    const o = { id: subId, t: Date.now(), v: {} };
+    SAVE_IDS.forEach(i => o.v[i] = $(i).value);
+    localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(o));
+    pulseDot();
+  } catch (e) { storageOK = false; markStorageOff(); }
+}
+const saveSoon = debounce(save, 300);
+function markStorageOff() {
+  $('saveNote').classList.add('off');
+  $('saveTxt').textContent = 'Penyimpanan otomatis tidak aktif di browser ini. Selesaikan pengisian sekaligus ya.';
+}
+function loadSaved() {
+  try {
+    const t = '__t'; localStorage.setItem(t, '1'); localStorage.removeItem(t);
+  } catch (e) { storageOK = false; markStorageOff(); subId = newId(); return false; }
+  try {
+    const raw = localStorage.getItem(CONFIG.STORAGE_KEY);
+    if (!raw) { subId = newId(); return false; }
+    const o = JSON.parse(raw);
+    subId = o.id || newId();
+    let any = false;
+    SAVE_IDS.forEach(i => {
+      if (o.v && typeof o.v[i] === 'string' && o.v[i] !== '') { $(i).value = o.v[i]; if (i !== 'cc') any = true; }
+    });
+    return any;
+  } catch (e) { subId = newId(); return false; }
+}
+function clearSaved() { try { localStorage.removeItem(CONFIG.STORAGE_KEY); } catch (e) {} }
+
+/* ======================================================
+   KODE NEGARA
+   ====================================================== */
+const ccSel = $('cc');
+COUNTRIES.forEach(([iso, name, dial]) => {
+  const o = document.createElement('option');
+  o.value = iso; o.textContent = `${flag(iso)}  ${name} (${dial})`;
+  ccSel.appendChild(o);
+});
+ccSel.value = 'ID';
+function syncCC() {
+  const c = COUNTRIES.find(x => x[0] === ccSel.value) || COUNTRIES[0];
+  $('ccFlag').textContent = flag(c[0]); $('ccDial').textContent = c[2];
+  $('waHint').textContent = c[0] === 'ID' ? 'Tulis tanpa angka 0 di depan, contoh 81234567890.' : 'Tulis nomor tanpa kode negara dan tanpa 0 di depan.';
+}
+function cleanWa() {
+  const el = $('wa');
+  let d = el.value.replace(/\D/g, '').replace(/^0+/, '');
+  if (ccSel.value === 'ID' && d.startsWith('62')) d = d.slice(2);
+  if (d !== el.value) el.value = d;
+}
+
+/* ======================================================
+   TANGGAL (tampilan terbaca)
+   ====================================================== */
+const fmtID = new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+function readDate(id) {
+  const v = $(id).value, out = $(id + 'Read');
+  if (/^\d{4}-\d{2}-\d{2}$/.test(v)) {
+    const [y, m, d] = v.split('-').map(Number);
+    out.textContent = fmtID.format(new Date(y, m - 1, d));
+  } else out.textContent = '';
+}
+['pulang', 'aktivasi'].forEach(id => { $(id).min = TODAY; $(id).max = MAXD; });
+
+/* ======================================================
+   COMBOBOX LPK (suggest + dropdown)
+   ====================================================== */
+const lpkIn = $('lpk'), lpkPanel = $('lpkPanel'), lpkList = $('lpkList'), lpkCount = $('lpkCount'), lpkToggle = $('lpkToggle');
+const LPKN = LPK.map(([n, p]) => ({ n, p, k: norm(n + ' ' + p), nn: norm(n) }));
+let lpkOpen = false, lpkAct = -1, lpkTyped = false, lpkEls = [];
+
+function lpkRender() {
+  const raw = lpkIn.value.trim();
+  const q = lpkTyped ? norm(raw) : '';
+  let list = q ? LPKN.filter(o => o.k.includes(q)) : LPKN;
+  if (q) list = list.slice().sort((a, b) => (a.nn.startsWith(q) ? 0 : 1) - (b.nn.startsWith(q) ? 0 : 1) || a.n.localeCompare(b.n));
+  const total = list.length;
+  list = list.slice(0, 60);
+  lpkList.textContent = ''; lpkEls = []; lpkAct = -1;
+
+  if (lpkTyped && raw.length >= 2 && !LPKN.some(o => o.nn === norm(raw))) {
+    const li = document.createElement('li');
+    li.className = 'free'; li.setAttribute('role', 'option'); li.dataset.value = raw;
+    li.textContent = `Pakai “${raw}” (tidak ada di daftar)`;
+    lpkList.appendChild(li); lpkEls.push(li);
+  }
+  list.forEach(o => {
+    const li = document.createElement('li');
+    li.setAttribute('role', 'option'); li.dataset.value = o.n;
+    const i = q ? o.nn.indexOf(q) : -1;
+    if (i >= 0 && o.nn.length === o.n.length) {
+      li.append(o.n.slice(0, i));
+      const m = document.createElement('mark'); m.textContent = o.n.slice(i, i + q.length); li.appendChild(m);
+      li.append(o.n.slice(i + q.length));
+    } else li.textContent = o.n;
+    if (o.p) { const s = document.createElement('small'); s.textContent = o.p; li.appendChild(s); }
+    lpkList.appendChild(li); lpkEls.push(li);
+  });
+  lpkCount.textContent = q
+    ? (total ? `${total} LPK cocok${total > 60 ? ' (60 teratas)' : ''}` : 'Tidak ada yang cocok, tulis manual juga boleh')
+    : `${LPKN.length} LPK terdaftar · ketik untuk mencari`;
+  lpkList.scrollTop = 0;
+}
+function lpkSetOpen(o) {
+  lpkOpen = o;
+  lpkPanel.classList.toggle('open', o);
+  lpkToggle.classList.toggle('up', o);
+  lpkIn.setAttribute('aria-expanded', String(o));
+  if (o) lpkRender();
+}
+function lpkChoose(value) {
+  lpkIn.value = value; lpkTyped = false; lpkSetOpen(false);
+  saveSoon(); field('lpk').classList.toggle('is-valid', false);
+}
+function lpkMove(d) {
+  if (!lpkEls.length) return;
+  if (lpkAct >= 0) lpkEls[lpkAct].classList.remove('act');
+  lpkAct = (lpkAct + d + lpkEls.length) % lpkEls.length;
+  lpkEls[lpkAct].classList.add('act');
+  lpkEls[lpkAct].scrollIntoView({ block: 'nearest' });
+}
+lpkIn.addEventListener('focus', () => {
+  lpkTyped = false; lpkSetOpen(true);
+  setTimeout(() => field('lpk').scrollIntoView({ behavior: 'smooth', block: 'start' }), 280);
+});
+lpkIn.addEventListener('input', () => { lpkTyped = true; lpkSetOpen(true); saveSoon(); });
+lpkIn.addEventListener('blur', () => setTimeout(() => lpkSetOpen(false), 140));
+lpkIn.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); if (!lpkOpen) lpkSetOpen(true); lpkMove(1); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); lpkMove(-1); }
+  else if (e.key === 'Enter' && lpkOpen && lpkAct >= 0) { e.preventDefault(); lpkChoose(lpkEls[lpkAct].dataset.value); }
+  else if (e.key === 'Escape') lpkSetOpen(false);
+});
+lpkToggle.addEventListener('mousedown', e => e.preventDefault());
+lpkToggle.addEventListener('click', () => {
+  if (lpkOpen) lpkSetOpen(false);
+  else { lpkTyped = false; lpkSetOpen(true); lpkIn.focus({ preventScroll: true }); }
+});
+lpkList.addEventListener('mousedown', e => e.preventDefault());
+lpkList.addEventListener('click', e => {
+  const li = e.target.closest('li'); if (li) lpkChoose(li.dataset.value);
+});
+
+/* ======================================================
+   UI kecil: toast, sheet
+   ====================================================== */
+let toastT;
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2800);
+}
+function showSheet(msg) { $('sheetMsg').textContent = msg; $('sheet').classList.add('on'); $('retryBtn').focus(); }
+function hideSheet() { $('sheet').classList.remove('on'); }
+
+/* ======================================================
+   KIRIM DATA
+   ====================================================== */
+let sending = false;
+
+function validateAll() {
+  let first = null, count = 0;
+  ORDER.forEach(id => {
+    const e = check(id, true);
+    if (e) { count++; if (!first) first = id; }
+  });
+  updateProgress();
+  return { first, count };
+}
+
+async function postData(payload) {
+  if (!CONFIG.APPS_SCRIPT_URL || CONFIG.APPS_SCRIPT_URL.indexOf('script.google.com') === -1)
+    throw new Error('Alamat Apps Script belum dipasang. Isi CONFIG.APPS_SCRIPT_URL di file HTML dengan URL Web App hasil deploy.');
+  const ctrl = new AbortController();
+  const to = setTimeout(() => ctrl.abort(), CONFIG.TIMEOUT_MS);
+  let res;
+  try {
+    res = await fetch(CONFIG.APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+      redirect: 'follow',
+      signal: ctrl.signal
+    });
+  } catch (e) {
+    if (e.name === 'AbortError') throw new Error('Koneksi terlalu lama. Cek sinyal internet lalu coba lagi.');
+    throw new Error('Tidak bisa terhubung ke server. Cek internet kamu, atau pastikan deploy Apps Script memakai akses "Anyone".');
+  } finally { clearTimeout(to); }
+  let data;
+  try { data = await res.json(); }
+  catch (e) { throw new Error('Server belum merespons dengan benar. Pastikan Apps Script sudah di-deploy ulang sebagai Web App.'); }
+  if (!data || !data.ok) throw new Error((data && data.error) || 'Data belum tercatat di spreadsheet. Coba kirim lagi.');
+  return data;
+}
+
+function buildPayload() {
+  const c = COUNTRIES.find(x => x[0] === ccSel.value) || COUNTRIES[0];
+  const wa = val('wa');
+  const at = h => h ? '@' + h : '';
+  return {
+    id: subId,
+    nama: val('nama'),
+    email: val('email').toLowerCase(),
+    kodeNegara: c[2],
+    wa: wa,
+    waLengkap: c[2] + wa,
+    lpk: val('lpk'),
+    pulang: val('pulang'),
+    instagram: at(val('ig')),
+    tiktok: at(val('tiktok')),
+    facebook: val('fb'),
+    alamat: val('alamat'),
+    aktivasi: val('aktivasi'),
+    hp: val('hp'),
+    website: $('website').value,
+    perangkat: (navigator.userAgent || '').slice(0, 200)
+  };
+}
+
+function clearForm() {
+  ORDER.forEach(id => { $(id).value = ''; const f = field(id); f.classList.remove('is-valid', 'is-invalid'); const m = f.querySelector('.msg'); if (m) m.textContent = ''; });
+  ccSel.value = 'ID'; syncCC(); readDate('pulang'); readDate('aktivasi'); updateProgress();
+}
+
+async function onSubmit(e) {
+  e.preventDefault();
+  if (sending) return;
+  const { first, count } = validateAll();
+  if (first) {
+    const f = field(first);
+    f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
+    toast(count === 1 ? 'Ada 1 isian yang perlu dicek' : `Ada ${count} isian yang perlu dicek`);
+    setTimeout(() => { const i = f.querySelector('input,textarea'); if (i) i.focus({ preventScroll: true }); }, 450);
+    return;
+  }
+  if ($('website').value) return; // honeypot (bot)
+
+  sending = true;
+  save();
+  OV.open({
+    title: 'Mengirim data kamu',
+    note: 'Jangan tutup halaman ini ya',
+    stages: [[0,'Memeriksa data…'],[22,'Mengirim ke server…'],[55,'Mencatat ke spreadsheet…'],[86,'Hampir selesai…']],
+    cap: 92, tau: 2.2
+  });
+  const started = Date.now();
+  try {
+    await postData(buildPayload());
+    const wait = 1500 - (Date.now() - started);
+    if (wait > 0) await sleep(wait);
+    await OV.finish('Data tercatat! Mengalihkan kamu…');
+    clearSaved();
+    await sleep(900);
+    clearForm();
+    window.location.href = CONFIG.REDIRECT_URL;
+  } catch (err) {
+    OV.close();
+    sending = false;
+    showSheet(err.message || 'Terjadi kendala saat mengirim.');
+  }
+}
+
+/* ======================================================
+   PASANG EVENT
+   ====================================================== */
+function wire() {
+  ORDER.filter(id => id !== 'lpk').forEach(id => {
+    const el = $(id);
+    const onChange = () => {
+      if (id === 'wa') cleanWa();
+      if (id === 'pulang' || id === 'aktivasi') readDate(id);
+      check(id, false); updateProgress(); saveSoon();
+    };
+    el.addEventListener('input', onChange);
+    if (el.type === 'date') el.addEventListener('change', () => { onChange(); check(id, true); });
+    el.addEventListener('blur', () => {
+      if (id === 'ig' || id === 'tiktok') el.value = normHandle(el.value);
+      if (id === 'nama' || id === 'hp' || id === 'fb') el.value = el.value.trim().replace(/\s+/g, ' ');
+      check(id, true); updateProgress(); save();
+    });
+  });
+  ccSel.addEventListener('change', () => {
+    syncCC(); cleanWa();
+    if (val('wa')) check('wa', true); else check('wa', false);
+    updateProgress(); saveSoon();
+  });
+  card.addEventListener('submit', onSubmit);
+  $('retryBtn').addEventListener('click', () => { hideSheet(); card.requestSubmit ? card.requestSubmit() : onSubmit(new Event('submit')); });
+  $('closeSheet').addEventListener('click', hideSheet);
+  $('sheet').addEventListener('click', e => { if (e.target.id === 'sheet') hideSheet(); });
+  $('resetBtn').addEventListener('click', () => {
+    if (!confirm('Kosongkan semua isian di formulir ini?')) return;
+    clearForm(); clearSaved(); subId = newId(); save(); toast('Formulir dikosongkan');
+  });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && !sending) save(); });
+  window.addEventListener('pagehide', () => { if (!sending) save(); });
+  window.addEventListener('pageshow', e => { if (e.persisted && !sending) OV.close(); });
+}
+
+/* ======================================================
+   BOOT
+   ====================================================== */
+(async function boot() {
+  const logo = $('logo');
+  logo.addEventListener('error', () => {
+    $('brand').innerHTML = '<span class="wm">JP SMART SIM</span>';
+  });
+  const tasks = [
+    Promise.race([document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve(), sleep(2200)]),
+    Promise.race([new Promise(res => { if (logo.complete) res(); else { logo.addEventListener('load', res); logo.addEventListener('error', res); } }), sleep(2200)]),
+    (async () => {
+      syncCC(); wire();
+      const restored = loadSaved();
+      syncCC(); readDate('pulang'); readDate('aktivasi');
+      ORDER.forEach(id => { if (id !== 'lpk' && val(id)) check(id, false); });
+      updateProgress();
+      return restored;
+    })(),
+    sleep(1100)
+  ];
+  let done = 0, restored = false;
+  await Promise.all(tasks.map((p, i) => p.then(r => { done++; OV.set(done / tasks.length * 95); if (i === 2) restored = r; })));
+  await OV.finish('Siap!');
+  await sleep(260);
+  OV.close();
+  document.body.classList.add('go');
+  if (restored) setTimeout(() => toast('Isianmu tadi sudah dipulihkan'), 900);
+})();
+
+})();
+</script>
+</body>
+</html>

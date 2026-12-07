@@ -43,8 +43,9 @@ button{font:inherit;cursor:pointer}
 }
 .topbar-in{max-width:480px;margin:0 auto;display:flex;align-items:center;gap:14px}
 .brand{flex:none;background:#fff;border-radius:999px;height:34px;padding:0 13px;display:flex;align-items:center}
-.brand img{height:20px;width:auto;display:block}
-.brand .wm{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:13px;color:#2a2a2a}
+.brand{gap:7px}
+.brand .mark{flex:none;display:block}
+.brand .wm{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:14px;color:#000;letter-spacing:.2px;white-space:nowrap}
 .prog{flex:1;min-width:0}
 .prog-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:11px;font-weight:700;color:#fff;margin-bottom:5px}
 .prog-top span:last-child{color:var(--yellow);font-weight:800}
@@ -252,7 +253,7 @@ body.go .rise{animation:rise .65s cubic-bezier(.2,.8,.2,1) forwards;animation-de
 <header class="topbar">
   <div class="topbar-in">
     <div class="brand" id="brand">
-      <img id="logo" src="https://marketingexata.github.io/simcardgratis/logojps2.png" alt="JP Smart SIM" height="20">
+      <img id="logo" src="https://marketingexata.github.io/boothjpsmart/logojps.png" alt="JP Smart SIM" height="22" style="height:22px;width:auto;display:block" data-fb="&lt;svg class=&quot;mark&quot; width=&quot;22&quot; height=&quot;16&quot; viewBox=&quot;0 0 22 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect x=&quot;.75&quot; y=&quot;.75&quot; width=&quot;20.5&quot; height=&quot;14.5&quot; rx=&quot;2&quot; fill=&quot;#fff&quot; stroke=&quot;#BDBDBD&quot; stroke-width=&quot;1.5&quot;/&gt;&lt;circle cx=&quot;11&quot; cy=&quot;8&quot; r=&quot;4&quot; fill=&quot;#E60012&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;wm&quot; role=&quot;img&quot; aria-label=&quot;JP Smart SIM&quot;&gt;JP SMART SIM&lt;/span&gt;" onerror="var b=document.getElementById('brand');b.removeChild(this);b.insertAdjacentHTML('beforeend',this.dataset.fb)">
     </div>
     <div class="prog" aria-live="polite">
       <div class="prog-top"><span>Data wajib terisi</span><span id="progTxt">0 / 9</span></div>
@@ -946,13 +947,9 @@ function wire() {
    BOOT
    ====================================================== */
 (async function boot() {
-  const logo = $('logo');
-  logo.addEventListener('error', () => {
-    $('brand').innerHTML = '<span class="wm">JP SMART SIM</span>';
-  });
   const tasks = [
     Promise.race([document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve(), sleep(2200)]),
-    Promise.race([new Promise(res => { if (logo.complete) res(); else { logo.addEventListener('load', res); logo.addEventListener('error', res); } }), sleep(2200)]),
+    Promise.resolve(),
     (async () => {
       syncCC(); wire();
       const restored = loadSaved();
